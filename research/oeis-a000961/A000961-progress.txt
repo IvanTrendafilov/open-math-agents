@@ -264,3 +264,11 @@ x (the threshold may depend on the bound for h). SmallMultiplierCount.txt
 gives the written proof from the prime-square and predecessor congruences,
 including the range of growing multipliers for squarefree radicals.
 No restriction on h is available that would rule out every radical.
+
+Using the full totient of a common divisor improves the squarefree count for
+each fixed inverse multiplier to O(x^(1/3)(1+log x)^2). For each sign, even
+allowing all integer quotients K, the count for phi(N) dividing N+1 or N-1 is
+O(x^(1/3)(1+log x)^3). On either family all positive exceptions have summable
+inverse s-powers for every s>1/3. CubicMultiplierCount.txt proves the bounds
+and their extensions to growing parameters. FullTotientSpacing.lean checks
+the combination of residue classes and the divisor-cover induction.

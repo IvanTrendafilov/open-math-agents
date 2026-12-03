@@ -1,0 +1,139 @@
+A stronger unrestricted count using incidences and nearly integral prefixes
+
+For an absolute c>0 and all sufficiently large x, the number E(x) of positive
+exceptions to the full Ordowski–Resta congruence through x satisfies
+    E(x) <= x^(2/3) exp(-c sqrt(log x log log x)).
+This includes all prime exponents and all inverse multipliers. There is also
+an independent saving exponential in the number k of distinct primes.
+The estimate still allows the existence of an exception.
+
+1. An incidence bound for every line of the required slope
+
+For a squarefree integer w with gcd(w,phi(w))=1 write a(w)=phi(w)/w and
+s(w)=R(w)/w=sum_{p|w}1/p. For every real lambda in (0,1) and every real b,
+uniformly in both, the number of such w<=T with s(w)+lambda a(w)=b is
+    O(T^(2/3) (1+log T)^2).
+For w=n v the associated point (a(v),s(v)) lies on the line
+y+lambda a(n)x=b-s(n). Distinct v give distinct points and distinct n
+give distinct lines, since the reduced denominator of a(v) is v itself.
+All factors of w inherit the coprimality condition.
+
+Integers w<=T^(2/3) require no estimate. If some prime p|w exceeds
+T^(2/3), then n=w/p<=T^(1/3), and there is at most one possible p per n:
+    b=s(n)+lambda a(n)+(1-lambda a(n))/p
+has a positive coefficient of 1/p. Otherwise w has a divisor v between
+T^(1/3) and T^(2/3). Use a prime in that interval when available, or
+multiply smaller primes until crossing T^(1/3). Its complement n is
+also <=T^(2/3). In dyadic bins D<=n<2D and V<=v<2V that can contribute
+we have DV<=T. The Szemeredi–Trotter theorem gives
+O((DV)^(2/3)+D+V)=O(T^(2/3)) incidences per bin pair. For coprime
+factorizations each counted pair determines w. Summing proves the claim.
+
+2. A thin strip containing small factors of an almost integral prefix
+
+Let X be large, L=log X and G grow faster than every power of L. Put
+T=G^(1/4). Suppose that r is the least prime of a squarefree exceptional
+N in (X/2,X], k=omega(N)<=2L and U is a proper increasing prefix
+containing r whose next prime is >G. The prefix bound gives U>G/k.
+Also 0<K-f(U)<=k/G, where f(U)=s(U)+a(U) and K=f(N) is integral.
+The divisors of U/r cover [1,U/r] within a factor kr<=k^2: removing
+r changes each preceding prefix product by a factor r, so the cover
+induction in FullTotientSpacing.lean applies. Since r<=k, choose a
+divisor v of U/r in [T/k^2,T]. Put D=U/v. Then D retains r, and
+1/(k+1)<=a(D)<=1-1/k.
+
+For fixed D and K the possible points (a(v),s(v)) are in a strip
+    |s(v)+a(D)a(v)-(K-s(D))| <= 2L/G.
+Any three such points are collinear. Their determinant with a leading
+column of ones is rational of denominator dividing v1 v2 v3<=T^3.
+Subtracting the affine function from the ordinate bounds its absolute
+value by 8L/G, since all abscissae are between 0 and 1. This is less
+than 1/T^3 for large X. For two distinct points their abscissae differ
+by at least 1/T^2, so the negative of the slope differs from a(D) by at
+most 4L T^2/G. For large X the negative slope is strictly between 0 and 1.
+Section 1 thus bounds the number of possible v for this D,K, including
+the case of at most one point. Their summed reciprocals are at most
+O(L^2 T^(-1/3)(1+log T)^2). Summing 1/D over D<=X, summing over the
+O(L) possible integers K, and allowing arbitrary multiples of U through
+X gives the following bound on the harmonic sum of all eligible multiples:
+    O((1+L)^8 T^(-1/3))
+when G<=X. The argument counts a superset and applies when U and N vary.
+ThinStrip.lean checks the determinant identities. Its auxiliary integer
+spacing lemma also gives an alternative way to count points on a fixed
+rational line.
+
+3. Application to the unrestricted count
+
+Use the split and packing proof in sections 1–3 of CriticalExponent.txt
+with new parameters
+    B=exp(sqrt(L log L)/10000),  Z=B^400,  Y=X^(1/3)B.
+Those sections use the following elementary facts. Reserve the least
+prime and multiply the largest primes until v=up first crosses Y. If
+u>1 let q be the smallest prime of u. The packing weight v^2/(pq) is
+u^2 p/q<=Y^2. The core n=N/v is <=X/Y. When u<=Y/B^2 or p<=q/B^4
+the weight is <=Y^2/B^4. A prime completion needs no packing weight.
+When both inequalities fail and q>Z, a supporting prime in [B^2,q/B^4]
+can replace p to achieve the same smaller weight while keeping v>=Y.
+If no such prime exists the product U of all support primes below B^2
+is a prefix dividing n whose next prime exceeds G=Z/B^4=B^396.
+By section 2 the harmonic sum of these exceptional n is
+O((1+L)^8 B^(-33)), less than B^(-10) for large X.
+
+In the other exceptional case q<=Z, all factors of n are <=Z and
+n>=X/(2YZ). Thus n has at least M=floor(L/(900 log B)) distinct
+prime factors for all large X. The reciprocal sum of all squarefree
+n<=X with this many factors is at most
+    sum_{j>=M} (log L+O(1))^j/j!
+by Mertens' estimate for the reciprocal sum of primes. For large X
+this is at most 2(e(log L+O(1))/M)^M, and
+log(M/(e(log L+O(1))))>(1/3)log L. Since (log B)^2=L log L/10^8,
+this contribution is also less than B^(-10).
+
+For clarity, the packing estimate being used is as follows. For fixed
+n,K and dyadic V<=v<2V, the values H(v)/v=a(v)+s(v)-1 for different
+completions are distinct with spacing at least (n-phi(n))/(4V^2).
+Indeed the exact line equation gives
+    n (R(v)w-R(w)v)=-phi(n)(phi(v)w-phi(w)v).
+Coprimality yields the spacing; equality would force s(v)=s(w), whose
+reduced denominators are v and w. If W bounds v^2/(pq), inclusion-
+exclusion gives 0<=H(v)/v<=k^2 W/V^2. Because n retains r<=k, this
+allows O(1+L^3 W/n) completions per bin. Summing over n,K and bins costs
+    O((1+L)^6 (X/Y+Y^2/B^4+Y^2 B^(-10))).
+This gives the stated saving for squarefree radicals in a dyadic bin.
+
+For arbitrary prime exponents use the lifting argument in section 4 of
+CriticalExponent.txt. At exponent 2/3 the extra Euler factor has logarithm
+O(k^(1/3))=o(sqrt(L log L)). Summing the resulting dyadic tails above
+rad(m)>x^(1/4) preserves the saving with a smaller c (the sum of
+exp(-c sqrt(j log j)) for j>=J is at most exp(-c' sqrt(J log J))).
+Radicals at most x^(1/4) contribute at most x^(5/8+o(1)) by the
+independent bound at exponent 1/2 there.
+
+4. Dependence on the cardinality of the support
+
+The number of squarefree exceptions in (X/2,X] with at least k prime
+divisors is O(X^(2/3)(1+log X)^3 2^(-floor(k/6))). Indeed for an
+individual N with t>=k prime factors the smallest floor(t/6) have product
+<=N^(1/6) by ordering their logarithms. For each subset of these primes
+there is a divisor d in [N^(1/3),N^(2/3)] with exactly that subset among
+the designated primes. If an outside prime exceeds N^(1/3), multiply the
+chosen subset by this one prime: every support prime is <sqrt(N), since
+p divides the positive N/p-phi(N/p). If all outside primes are at most
+N^(1/3), multiply by them until crossing N^(1/3), which is possible
+since their product is at least N^(5/6). This constructs at least
+2^floor(t/6) distinct incidences for N. Count all such incidences using
+the same lines as in section 1 with lambda=1, b=K and both factors
+<=X^(2/3). Distinct slopes still hold; the prime-completion exception
+from section 1 is irrelevant here. Sum over the dyadic bins and K.
+In particular at the endpoint exponent 2/3 the series over positive
+exceptions still converges with a factor exp(c0 omega(rad(m))) for a
+sufficiently small c0>0: take the geometric mean of the two squarefree
+counts in each cardinality and dyadic bin, then absorb the lifting factor
+exp(O(k^(1/3))). The two savings can be used simultaneously.
+
+Szemeredi and Trotter, Extremal problems in discrete geometry (1983).
+https://doi.org/10.1007/BF02579194
+The algebraic reduction, two-smallest-prime packing lemma and divisor-cover
+proof are in the preceding public checkpoint. The incidence and asymptotic
+arguments here are written proofs.
+https://github.com/IvanTrendafilov/open-math-agents/tree/71816ea7a93a6de583fa0a81888d0677580b5828/research/oeis-a000961

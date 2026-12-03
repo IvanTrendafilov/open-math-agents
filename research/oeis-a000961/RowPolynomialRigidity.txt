@@ -1,0 +1,190 @@
+Which rational invariants follow from the individual prime rows?
+
+Write x_i=1/p_i for distinct odd primes and
+    F(x)=sum_i x_i+product_i(1-x_i).
+The question is whether F can be an integer when there are at least two
+primes. A normal tuple is one in which no p_i divides any other p_j-1.
+Say a rational number is p-integral if its reduced denominator is coprime
+to p. At a supporting prime p_i the ordinary row passes exactly when F
+is p_i-integral.
+
+1. An exact polynomial test at fixed K
+
+Fix k>=3, an integer K>=2 and a polynomial P with rational coefficients in
+the k reciprocal variables. There are exactly two possibilities.
+
+* P=c+(F-K)Q for a rational constant c and a rational-coefficient polynomial Q.
+* For every prescribed positive precision b there are normal k-tuples of
+  arbitrarily large odd primes with the following properties. At every
+  supporting prime except the largest, F-K has valuation at least b.
+  At one of these passing primes P has a pole. The largest prime fails
+  its ordinary row and can be taken arbitrarily large after the others
+  have been fixed.
+
+The two alternatives here use “every prescribed precision” as a quantifier.
+In the first case precision greater than the separate degrees of Q makes
+P integral at every passing prime outside its fixed coefficient denominators.
+For the second case below the offending prime can be any sufficiently
+large prime, in the coordinate found by the reduction algorithm.
+
+To run the test, choose a variable x_i of positive degree d in the present
+polynomial. Its leading coefficient is a polynomial in the other variables.
+Write H_i=1-product_{j!=i}(1-x_j), the coefficient of x_i in F. If H_i
+divides the leading coefficient, subtract
+    (F-K) x_i^(d-1) (leading coefficient/H_i).
+The degree in x_i decreases and the degree in every other variable stays
+at most its previous value, since H_i has degree one in each of them.
+Repeat. The sum of the separate degrees decreases, with the zero polynomial
+treated as a constant. Stopping at a constant gives the first identity.
+
+At a failed division choose a rational point z of H_i=0 on which the leading
+coefficient is nonzero and every coordinate differs from 0 and 1. Such
+points are Zariski dense: use t_j=1-x_j, freely choose all but the last
+nonzero t_j and set the last to the reciprocal of their product. The
+polynomial 1-product t_j is irreducible, being primitive and linear in
+the last variable. Excluding finitely many primes, the chosen point and
+the indicated nonzero quantities have the same properties modulo p.
+Set p_i=p.
+
+Choose j!=i as the final coordinate. For every other index m!=i,j choose
+a successive prime p_m with inverse z_m modulo p. At each earlier prime
+r other than p forbid residues 0 and 1, and forbid the one additional
+residue, when it exists, which would make the new core numerator divisible
+by r. Indeed if a core has product n, totient A and deletion sum R=sum n/r,
+write B=A+R and C=n-A. Appending t changes B to tB+C. Normality makes
+C a unit at every old r. Our primes are at least 5, so the forbidden
+residues leave a unit choice. CRT and Dirichlet give a prime larger than
+all previous primes and larger than C; the new prime therefore does not
+divide the new numerator. At p use the prescribed residues. When the
+core T is finished its B is also a unit at p. For U=T without p, B(T)
+is n(U)-A(U) modulo p; the prescribed product on U equals 1/(1-z_j)
+modulo p and differs from 1. Thus gcd(B,N(T))=1.
+
+Now put n=N(T), G=Kn-B and C=n-phi(n). Both G and C are units modulo n.
+For any chosen h use Dirichlet to take a final prime q>n in the unit class
+    qG = C modulo n^(h+1).
+At every old r it differs from 1, since C-G=R-(K-1)n is a unit modulo r.
+The resulting tuple is normal, and
+    F(T with q)-K = (C-qG)/(nq).
+Hence its valuation at every r|n is at least h. At q the row fails because
+0<C<q. At p the new coordinate 1/q must have the prescribed residue z_j:
+the ordinary row H_i=0 is linear and has a unique solution in this coordinate.
+Since x_i=1/p and all the other variables are p-integral, the terminal
+polynomial at the failed division has valuation exactly -d. The accumulated
+multiple Q(F-K) cannot change that valuation on taking h at least b and
+larger than the separate degrees of Q. This proves the alternatives.
+
+For a concrete example let K=2 and take (11,13,2859400807). At 11 and 13
+the valuation of F-2 is at least 3. Its reduced denominator is the last
+prime alone. Yet (sum x_i-1)^2-sum x_i^2 has denominator divisible by 11.
+RowPolynomial.py checks the rational arithmetic and implements the exact
+degree-reduction test. PrecisionExtension.lean verifies the prime-in-a-unit-
+class step at arbitrary precision. The multivariate argument is written.
+
+The same construction works with fixed initial supporting primes at least
+5 by replacing F with s_0+sum x_i+a_0 product(1-x_i), where s_0 and a_0
+are their reciprocal sum and totient ratio. H_i becomes
+1-a_0 product_{j!=i}(1-x_j), with the same rational parametrization.
+Choose the designated p by CRT to preserve normality and avoid a zero
+numerator at the fixed primes; adding the other free primes preserves
+these properties as above. The generic coordinates also avoid the finitely
+many coefficient denominators. For any K>=2 and epsilon>0 the earlier
+normal-prime construction beginning at 5 gives a fixed core with
+K-epsilon<F(core)<K. All new primes can be chosen large enough to keep
+this strict real window. The polynomial test applies to the free variables
+after that specialization. In these examples the unchecked prime is larger
+than the core radical. Requiring it to divide the positive cototient of
+the core is still a genuine global constraint.
+
+2. A classification without a fixed target
+
+Consider a rational function J(y_1,...,y_k) over the rationals, where
+y_i denotes the prime p_i itself. Ignore a fixed finite set of primes
+which can depend on J. Suppose that on every labeled normal prime tuple
+where J is defined, every prime divisor of its reduced denominator is a
+prime divisor of the reduced denominator of F. Then, for k>=3, precisely
+the following ring of rational functions has this property:
+    Q[y_1,...,y_k,F].
+Thus a function can use the prime values themselves as integral inputs.
+If J is also bounded over all normal tuples of distinct odd primes, then
+J is a polynomial in F alone; boundedness can put further restrictions
+if the number k is allowed to vary. Here k is fixed.
+
+First show the reduced denominator of J is a monomial in the y_i up to
+a constant. Otherwise take a non-coordinate irreducible factor B_0 and
+a variable in which it has positive degree. Specialize the other variables
+to a normal tuple of distinct primes so that the resulting polynomial
+b(t) still has positive degree and nonzero constant coefficient, and
+is coprime to the specialized numerator of J. Also keep the denominator
+nonzero as a polynomial in t. These require avoiding finitely many
+polynomial zero sets (use the nonzero resultant over the fraction field
+in the other variables). Normal prime tuples are Zariski dense, by choosing
+successive primes larger than the preceding ones in compatible classes
+other than 0 or 1 at the preceding primes. This supplies the specialization.
+
+After clearing constant denominators, infinitely many primes l divide a
+nonzero integer value of b. Indeed if their product were L, take
+t=b(0)Lv and note that b(t)/b(0)=1 modulo L with arbitrarily large
+absolute value. For all sufficiently large such l there is a nonzero
+residue t modulo l where b vanishes and the numerator does not. Choose
+the remaining input prime in this class and in classes ensuring normality
+at all the fixed primes. Dirichlet permits avoiding the finitely many
+actual integer zeros of the denominator. This gives a pole at l although
+l is outside the support and F is l-integral. This contradiction proves
+the monomial assertion.
+
+Write D=product y_i and B=D F=product(y_i-1)+sum_i product_{j!=i} y_j.
+Now J=P/D^m with P an ordinary polynomial. We induct on m. Write
+C_i=B|_(y_i=0)=product_{j!=i}y_j-product_{j!=i}(y_j-1).
+We claim C_i^m divides P|_(y_i=0) for every i.
+
+For the local argument expand P=sum_j y_i^j P_j in the other coordinates.
+C_i is irreducible: viewed in one of these other variables its coefficients
+are D'-A' and A', where D' and A' are the two products on the remaining
+k-2 coordinates. They are coprime and D'-A' is not zero. Rational smooth
+points on C_i=0 with all coordinates nonzero and different from 1 are dense
+by the torus parametrization used above with x_j=1/y_j. Suppose the minimum
+e of j+v_j, where v_j is the multiplicity of C_i in nonzero P_j, were <m.
+Choose such a point at which the units P_j/C_i^v_j for the minimizing
+indices do not vanish and a partial derivative of C_i is nonzero. Set
+y_i=p for a sufficiently large prime. Lift the other coordinates modulo
+p^2 from the point so that C_i/p has any desired residue w modulo p.
+The nonzero derivative makes this a single nonsingular linear condition.
+Modulo p the value of P/p^e is
+    sum_{j+v_j=e} (P_j/C_i^v_j)(point) w^v_j .
+Its exponents are distinct, so choose w giving a nonzero residue. Realize
+all lifts by distinct primes larger than p in the prescribed classes,
+adding further CRT choices to assure normality. F is p-integral since
+p divides C_i, whereas J has valuation e-m<0. This contradiction proves
+the claim about P_0 (and the stronger coefficient inequalities).
+
+On the hyperplane y_i=0 define U_i=(P|_(y_i=0))/C_i^m. On the intersection
+of two coordinate hyperplanes these polynomials agree: both times the same
+nonzero polynomial (B on that intersection)^m give the same restriction
+of P. The value of B there is product_{l!=i,j}(y_l-1). Compatible
+polynomials on the coordinate hyperplanes are restrictions of a single
+polynomial U. For example, assign each monomial missing a coordinate its
+coefficient from any hyperplane on which it survives; compatibility makes
+the choice independent. Then P-U B^m vanishes on every coordinate
+hyperplane and is divisible by D. The remaining function J-U F^m has a
+presentation with denominator D^(m-1) and keeps the hypothesized property.
+Induction finishes the necessity. Sufficiency follows by evaluating the
+polynomial in the integral y_i and F at any place where F is integral.
+
+Finally a bounded Laurent polynomial in y on normal tuples has no positive
+exponent in any individual y_i. Otherwise choose the other primes from
+the Zariski-dense normal tuples so that the leading coefficient is nonzero,
+then increase y_i through compatible primes. Thus a bounded J has a
+polynomial presentation in x_i=1/y_i. For each integer K>=2, the second
+alternative in section 1 would contradict its denominator property, so
+J is constant modulo F-K. Viewed as a polynomial in F over the rational
+function field of x_2,...,x_k, it takes rational constant values at all
+these integers. Interpolation at degree-plus-one of them gives rational
+constant coefficients. Therefore J belongs to Q[F].
+
+This result identifies a limitation of proving integrality one prime row
+at a time. It does not imply a counterexample to the original conjecture.
+The standard prime-existence input is Dirichlet's theorem, implemented in
+the pinned Mathlib as Nat.forall_exists_prime_gt_and_modEq. The previous
+near-integer normal-core construction is in BalancedPrimePairs.txt; its
+choice of the core is unconditional.

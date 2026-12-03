@@ -311,3 +311,17 @@ K, this also gives exponentially long chains in K. LongPrimeChains.txt
 contains the sieve argument and IteratedTotientChains.lean proves the link
 to iterated totient divisibility. No upper bound forbidding those chains
 has been obtained.
+
+Rational invariants of the prime rows
+
+For a fixed target K>=2 and at least three variable primes, any polynomial
+in their reciprocals is either constant modulo the equation F=K or can
+have a pole at a prime passing that equation to arbitrary local precision.
+All but the largest prime can pass to the same precision simultaneously.
+There is an exact symbolic test. More generally, the rational functions
+whose denominator primes can only occur at failed rows on every normal
+prime tuple (apart from a fixed finite exception set) form exactly the
+ring Q[p_1,...,p_k,F]. Bounded functions with that property are polynomials
+in F. RowPolynomialRigidity.txt gives the proof, RowPolynomial.py the
+test and a finite witness, and PrecisionExtension.lean the checked prime
+extension. The full classification of supports remains open.

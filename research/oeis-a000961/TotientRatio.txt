@@ -1,0 +1,89 @@
+Totient ratios and small inverse multipliers
+
+Suppose N is a squarefree composite passing the Ordowski–Resta test. Write
+A=phi(N), R=sum_{p|N} N/p, K=(A+R)/N, and z=N/A. Then:
+
+    K=2                       6.30 < z < 6.66
+    K=3 and 3 does not divide N       19.05 < z < 19.99
+    K=3 and 3|N, 5 does not divide N  20.56 < z < 20.79
+    K=3 and 15|N                     21.06 < z < 21.20
+
+In particular no such N with K=2 or 3 satisfies Lehmer's divisibility
+phi(N)|(N-1). For arbitrary K, any positive h with hR=1 modulo N has
+h>=32. Equivalently, no h from 1 through 31 can simultaneously satisfy
+h(N/p)=1 modulo p at every supporting prime. The equations for each
+individual p follow by reducing R modulo p; squarefreeness gives the
+converse. The positive inverse always exists since R is a unit modulo N.
+
+Proof of the real bounds
+
+Put delta(p)=-log(1-1/p)-1/p, a positive convergent series starting
+with 1/(2p^2). The test gives the exact equation
+    log z + 1/z = K + sum_{p|N} delta(p).
+The function on the left is strictly increasing for z>1. A solution
+has gcd(N,A)=1, so if p|N no other supporting prime is 1 modulo p.
+Also N is odd, K has the parity of the number of supporting primes,
+and 3|N forces K to be odd. These facts follow from the local condition
+at each prime and, for the last assertion, from the even number of
+factors -1 modulo 3 in the row at 3. Thus 3 is absent for K=2.
+
+When 3 is absent, use whichever of the following sums is larger for an
+upper bound: all primes from 7 onwards, or all primes from 5 onwards
+except 1 modulo 5. When 3 is present but 5 is absent, include 3 and
+only primes at least 11 which are 2 modulo 3. When both are present,
+include 3 and the primes from 5 onwards which are 2 modulo 3 and
+not 1 modulo 5. Lower bounds use just the compulsory individual terms.
+
+TotientRatioCertificate.py evaluates the endpoint comparisons with exact
+rational arithmetic. For primes through 10000 it takes 18 terms of each
+correction series and bounds the rest by the geometric tail with the
+first omitted denominator. Beyond X=10000, even retaining all integers
+gives at most sum_{n>X} 1/(2n(n-1))=1/(2X). Logarithms at the endpoints
+use log x=2 atanh((x-1)/(x+1)), with a positive geometric remainder.
+There is no floating-point comparison in the certificate.
+
+The inverse multiplier
+
+Write hA+1=jN, which is equivalent to hR=1 modulo N. Then j is a
+positive odd integer since A is even and N is odd. Also z=h/j+1/(jA).
+The cardinality bound k>10^10 gives 1/A<1/1000 since A>=2^k.
+If K>=4 then z>32, since log(32)+1/32<4 and the correction sum is
+positive. Thus h<=31 is impossible in this range.
+
+For K=3, the three intervals and h<=31 would force j=1. None contains
+an integer plus an error between 0 and 1/1000. For K=2 only j=1 or 3
+could work. The sole surviving fraction is h/j=19/3. In this case
+3N=19A+1 would imply A=2 modulo 3. But 3 is absent from N, and 3 does
+not divide A. Hence every supporting prime is 2 modulo 3 and A, the
+product of their predecessors, is 1 modulo 3. This excludes h=19.
+
+If A divides N-1 then z is an integer plus 1/A, excluded by all four
+intervals. A simultaneous co-Giuga and Lehmer solution would consequently
+need K>=4, and (N-1)/A>=54 since log(53.001)+1/53.001<4.
+The small inverse restriction leaves larger multipliers open.
+
+References and reproduction
+
+Wong's criterion and the explicit support-size bound are reviewed in
+DeletionCofactors.txt at the preceding checkpoint.
+https://github.com/IvanTrendafilov/open-math-agents/tree/0a5db81d720db512b1aea56b599214bd7145b69d/research/oeis-a000961
+The definition of Lehmer's divisibility can also be found in R. Pinch,
+A note on Lehmer's Totient Problem.
+https://antsmath.org/ANTSVII/Poster/Pinch_Poster3.pdf
+
+Run python3 TotientRatioCertificate.py. This is a written argument with
+an exact rational endpoint certificate.
+
+Prime size and congruence spacing for a fixed multiplier
+
+Fix h,j>0 with hA+1=jN and hR=1 modulo N; necessarily j<=h. For any
+p|N write T=N/p. The local row gives T-phi(T)>=p and hence T>p.
+Writing hT=tp+1 gives t>=h. Also jT=1 modulo p-1, since jN=1 modulo
+p-1 and N=pT. Thus p-1 divides j(t+1)-h, which is positive and at
+most jt. Multiplication by p^2 gives
+    p^2(p-1) <= j t p^2 = hjN-jp < hjN.
+Any two solutions for the same h,j containing d as a divisor are
+congruent modulo d^2 lcm(p-1 : p|d). Indeed hN=p modulo p^2 at every
+p|d, while jN=1 modulo p-1. The multipliers are units for the relevant
+moduli, and gcd(d,phi(d))=1. MultiplierRows.lean checks the prime size
+bound from the two integer equations and the prime-level cancellation.

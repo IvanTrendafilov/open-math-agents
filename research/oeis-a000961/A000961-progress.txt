@@ -238,3 +238,18 @@ bits of clearance. The mask sieve and rational summation give margins of
 more than 0.01602 for even k and 0.39177 for odd k. DeletionSubstitution.lean
 checks the two auxiliary arithmetic lemmas. Earlier asymptotic results
 were acknowledged by the problem desk in note 1045075.
+
+The critical counting exponent and inverse multipliers
+
+CriticalExponent.txt proves that the number of exceptions through x is at
+most x^(2/3) exp(-c (log x)^(1/3)) for all sufficiently large x, for an
+absolute c>0. In particular their reciprocal 2/3-powers are summable,
+even with any fixed logarithmic weight and with all prime exponents
+allowed. TwoSmallest.lean checks the bound using two distinct prime factors
+which makes the smaller deletion blocks usable. TotientRatio.txt gives
+the four totient-ratio intervals for K=2 or 3, excludes Lehmer's divisibility
+in those cases, and proves that a common positive multiplier h with
+h(N/p)=1 modulo p for all p|N must be at least 32. The accompanying
+Python certificate checks the endpoints. MultiplierRows.lean checks the
+prime-size and residue-spacing lemmas. The explicit outside-rank bound
+was recorded with the problem desk in note 1052059.

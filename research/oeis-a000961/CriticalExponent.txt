@@ -1,0 +1,148 @@
+Convergence at the critical exponent for the A000961 congruence
+
+Let E(x) count positive integers m<=x with at least two distinct prime
+factors for which the full Ordowski–Resta power-sum test passes. There is
+an absolute c>0 such that, for all sufficiently large x,
+
+       E(x) <= x^(2/3) exp(-c (log x)^(1/3)).
+
+In particular the sum of (log(2m))^a / m^(2/3) over all such m converges
+for every fixed real a. The count includes all choices of prime exponents.
+An earlier bound implied convergence only for exponents strictly above
+2/3. Neither estimate decides whether the exceptional set is empty.
+
+1. Packing the possible completions of a fixed core
+
+For a squarefree exceptional N put R(N)=sum_{p|N} N/p and
+f(N)=(phi(N)+R(N))/N=K. Wong's criterion gives gcd(N,phi(N))=1.
+Adding a prime p to a nonempty support changes f by
+(1-phi(n)/n)/p. Thus K is an integer at least 2, the reciprocal sum
+of the support exceeds 1, and its least prime is at most k=omega(N).
+For every proper prefix U (product of the smallest primes), K-f(U)
+is positive and at least 1/U. This also holds at U=1 with f(1)=1.
+Summing the increments from that point shows that the next prime is
+at most k U. This simple bound on gaps will be used below.
+
+Write N=nv and retain the least prime in n. Set C=n-phi(n), a=phi(n)
+and H(v)=phi(v)-v+R(v). Then C>=n/k and gcd(a,C)=1. Multiplicativity
+and the additive formula for the reciprocal sum give
+
+    (Kn-phi(n)-R(n))v = C R(v)+a H(v).
+
+For fixed n,K and completions v,w, this gives C|(H(v)w-H(w)v). Equality
+of the cross products would imply R(v)/v=R(w)/w. These fractions have
+reduced denominators v,w: at each prime of a squarefree integer exactly
+one summand in its complementary divisor sum is a unit. Thus v=w.
+In a dyadic bin V<=v<=2V the distinct values of H(v)/v are spaced at
+least C/(4V^2) apart.
+
+Let p,q be the two smallest primes of v, p<q. With x_i the prime
+reciprocals, the elementary two-term inclusion-exclusion bounds give
+    0 <= H(v)/v = prod(1-x_i)+sum x_i-1 <= sum_{i<j} x_i x_j.
+Every pair product is at most 1/(pq). For prime v set H(v)=0.
+Consequently if v^2/(pq)<=W throughout a collection, counting prime
+completions as weight zero, the number in a bin is at most
+    1+4 k_max^3 W/n
+for any uniform k_max>=k. Indeed all the fractions are in the interval
+from 0 to k_max^2 W/V^2. The point of keeping two *distinct* smallest
+primes is that one can exchange just the smaller one when choosing v.
+TwoSmallest.lean checks the finite-product inequality with an arbitrary
+upper bound on the pair products. The exact spacing theorem was kernel
+checked at the earlier checkpoint in PrimePowerResidues.lean.
+
+2. Choosing v or locating a large divisor made out of small primes
+
+Work with X/2<N<=X and write L=log X, B=exp(L^(1/3)/100),
+Z=exp(L^(2/3)), Y=X^(1/3)B. All subsequent inequalities may assume X
+sufficiently large. We have k<=2L. Reserve the least supporting prime
+for the core and multiply the other primes in descending order until
+their product first reaches Y. There are enough primes, since N divided
+by its least prime is at least sqrt(N)>Y. Call the product just before
+the crossing u, the crossing prime p and the resulting block v=up.
+Always n=N/v<=X/Y. If u=1 this is a prime completion. Otherwise write
+q for the smallest prime of u. We have
+
+    v^2/(pq) = u^2 p/q <= Y^2.
+
+If u<=Y/B^2 or p<=q/B^4, this is at most Y^2/B^4 and the split is
+already good. Suppose both of those inequalities fail.
+
+If q<=Z, the retained core n has all its prime factors <=Z. Also
+v<=YZ, so n>=X/(2YZ). This is the first exceptional type of core.
+
+If q>Z, look for a supporting prime r in [B^2,q/B^4]. Any such prime
+is outside u, differs from p, and exceeds the reserved prime, which is
+at most 2L. Replace v by ur, returning p to the retained core. Then
+ur>=Y, and its two smallest primes now give u^2 r/q<=Y^2/B^4.
+
+If no such r exists, let U be the product of all primes of N below B^2.
+The next supporting prime is greater than q/B^4, whereas the prefix
+bound in section 1 makes it at most kU. Hence U>Z/(2L B^4). Since
+p>q/B^4, this entire U divides the original retained n=N/(up).
+This is the second exceptional type of core. The two types need only
+cover the splits for which the smaller weight was unavailable.
+
+3. Counting the exceptional cores
+
+For y sufficiently large and T>=1, the elementary estimate
+    sum_{d>=T, every prime of d <= y} 1/d
+       <= exp(-log T/log y) (log y)^C0
+holds up to an absolute constant, with absolute C0. Indeed multiply
+each term by (d/T)^(1/log y) and sum the Euler product. Its logarithm
+is O(1+sum_{p<=y} 1/p)=O(log log y), since p^(1/log y)<=e and the
+higher powers in the logarithm have a bounded total for large y.
+The prime harmonic estimate here is Mertens' theorem.
+
+The first exceptional cores have harmonic sum at most
+    exp(-log(X/(2YZ))/log Z) (log Z)^C0.
+For the second kind, sum over all possible U and then over multiples
+of U up to X. Their harmonic sum is at most a constant times
+    (1+L) exp(-log(Z/(2L B^4))/log(B^2)) (log(B^2))^C0.
+For large X the two negative exponents in magnitude are at least
+(1/2)L^(1/3) and 40 L^(1/3), respectively. Thus the combined
+harmonic sum of exceptional cores is at most B^(-10) for large X.
+
+For each fixed n,K and dyadic bin, use the estimate of section 1 with
+W=Y^2/B^4 for good splits and W=Y^2 for exceptional splits. There are
+O(L) choices of K and O(L) bins. There are at most X/Y cores in either
+count. The harmonic sum over all cores is O(L), and the exceptional
+harmonic sum is at most B^(-10). Absorbing fixed powers of L, this gives
+    O(L^6 (X/Y + Y^2/B^4 + Y^2 B^(-10)))
+       <= X^(2/3) exp(-c1 (log X)^(1/3))
+for some absolute c1>0. Every squarefree exception in the dyadic range
+was counted. Summing dyadically preserves this bound with a smaller
+positive constant.
+
+4. Restoring arbitrary prime powers
+
+The truth of the power-sum test depends only on the radical N. For s>0,
+the sum of m^(-s) over the positive integers with radical N is
+    N^(-s) prod_{p|N}(1-p^(-s))^(-1).
+For fixed 0<s<1 the logarithm of the product is O_s(k^(1-s)), by
+comparing the ordered primes with the successive integers. Also
+(k+1)!<=N, so k=O(log(2N)/log log(3N)). At s=2/3 the logarithm of
+this extra factor is o((log N)^(1/3)).
+
+Summing the squarefree estimate in dyadic bins now gives
+    sum_{rad(m)>T, m exceptional} m^(-2/3)
+        <= exp(-c2 (log T)^(1/3))
+for all large T, with c2>0. Indeed the bin factors from lifting exponents
+are absorbed in the exponential, and the sum of exp(-a j^(1/3)) for
+j>=J is at most exp(-(a/2)J^(1/3)) for large J. For m<=x with
+rad(m)>x^(1/4) multiply this tail by x^(2/3). For rad(m)<=x^(1/4)
+use the same Euler product at s=1/2, even allowing every squarefree
+radical. The resulting bound is
+    x^(1/2) sum_{N<=x^(1/4)} N^(-1/2+o(1)) = x^(5/8+o(1)).
+These estimates give the asserted bound on E(x). Partial summation gives
+the stated logarithmically weighted convergence at the endpoint.
+
+Sources and scope
+
+Wong's criterion, the preceding squarefree completion identity and its
+Lean spacing proof are in the public research checkpoint.
+https://github.com/IvanTrendafilov/open-math-agents/tree/0a5db81d720db512b1aea56b599214bd7145b69d/research/oeis-a000961
+The prime harmonic estimates follow, for example, from Rosser and
+Schoenfeld's inequalities (3.17) and (3.18).
+https://doi.org/10.1215/ijm/1255631807
+The asymptotic count here is a written proof. Its new finite-product
+lemma and the exchange inequality are kernel-checked with the pinned Mathlib.

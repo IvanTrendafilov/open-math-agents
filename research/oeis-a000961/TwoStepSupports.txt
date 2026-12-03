@@ -1,0 +1,108 @@
+A restriction independent of the least supporting prime
+
+Write S for the distinct primes of a composite radical satisfying the
+Ordowski–Resta congruence, s=sum_{p in S}1/p, and K=s+phi(N)/N.
+This result applies to every such radical with K>=5, even when 3 is absent.
+Consider chains r,q,p of primes with r,p in S, r dividing q-1, and q
+dividing p-1. The distinct middle primes q>exp(96) have reciprocal sum
+greater than 1/2. If any collection of these middle primes of reciprocal
+sum at most 1/2 is removed, along with all q<=exp(96), the surviving
+starting primes r have reciprocal sum greater than s-4.8. The same holds
+separately for the ending primes p. In particular the prime factors of
+gcd(N,phi(phi(N))) have reciprocal sum greater than s-4.8.
+
+We prove a statement about normal sets, finite sets of odd primes such that
+no member divides another member minus one. Suppose that a collection C of
+intermediate primes meets every two-step chain with both endpoints in a
+normal set S. If
+    sum_{q in C, q>exp(96)} 1/q <= 1/2,
+then s<4.8.
+
+To see the application, after excluding C the subset of S consisting of
+indices which start no surviving chain has the stated property, and so does
+the subset consisting of indices which end no surviving chain. Since K>=5
+and K<=s+exp(-s), we have s>4.99. Thus covering all the middle primes
+above exp(96) cannot cost as little as 1/2. Every surviving starting prime
+divides phi(phi(N)) by the totient product formula.
+
+1. Choose an initial segment of the support
+
+Put z(F)=product_{r in F} r/(r-1). If z(S)<12 then s<log 12.
+Otherwise choose the first increasing segment F for which z(F)>=12 and
+write Y for its largest member, L=log Y. We have L>32. Indeed the
+independently reproducible DeletionCofactorSieve.py from the earlier work
+shows that every normal set omits reciprocal mass >0.93 among primes from
+5 to 10^6. It also omits 2. At x=exp(32) Rosser and Schoenfeld's product
+bound (as in Ford, Lemma 2.2) gives
+    product_{p<=x} p/(p-1) < exp(gamma) * 32 * (1+1/32^2).
+After division by 2 exp(0.93) the result is below 12. Consequently
+    sum_{p in F} 1/p <= log z(F) < log 12 + 10^(-10).
+Also sum_{r in F} (log r)/r < L by Rosser and Schoenfeld (3.22).
+
+2. Bound the primes that avoid F
+
+Let V consist of primes q for which q-1 has no prime factor in F.
+It contains S. We use the large-sieve calculation from section 3 of
+PrattChains.txt with modulus 1. For a finite set B of odd forbidden
+prime divisors of p-1, write M_B=sum_{q in B}(log q)/q. For Q>=2 and
+u=log Q>M_B the number of primes through x avoiding B is at most
+    Q+(x+3Q^2/2)/(z(B)(u-M_B)).
+To verify the denominator, split the squarefree large-sieve weight into
+the usual f(a)=1/phi(a) and the additional weight on b supported on B.
+After imposing coprimality with b the latter weight is at least f(b).
+Ford's bound for the sum in a gives max(0,u-log b). Summing over the
+squarefree products b of B gives at least z(B)(u-M_B). This proof also
+permits primes of B above Q because their truncated contributions vanish.
+
+Use Q=sqrt(x/log x) and t=log x. For t>=3L, u>=0.45t, since t>=96.
+The count of V through x is therefore at most
+    (1/5) x/(t-2.25L).
+Indeed z(F)>=12, M_F<L, and (1+1.5/t)/0.45<2.26. The discarded
+term satisfies 12tQ/x=12 sqrt(t) exp(-t/2)<0.01. This also bounds
+the count of S.
+
+Rosser and Schoenfeld (3.17)-(3.18) bound the error in the reciprocal
+sum over all primes on (exp(a),exp(b)] by 1/a^2 from log(b/a) when
+b>=a>=32. Hence the mass of S on (Y,Y^3] is less than log 3+1/32^2.
+Partial summation with the preceding count bounds the mass of V on
+(Y^3,Y^v], v>=3, by
+    (1/5) log((v-2.25)/0.75)+1/(5*0.75*32).
+Taking v=45 bounds the remaining middle portion of S.
+
+3. The second application of the sieve
+
+For v>=3 put w=Y^v. Outside V and C the primes in (Y^3,w] have mass at
+least
+    (4/5)log(v/3) - (1/5)log 4 - 0.51 .
+Indeed subtract the upper bound for V from the ordinary prime sum, then
+subtract at most 1/2 for C since Y^3>exp(96). The endpoint errors total
+less than 0.01 and (v-2.25)/0.75<=4v/3. Such a prime q cannot divide
+p-1 for any p in S, since it has an r in F dividing q-1 and this chain
+would miss C.
+
+For t=log x>=45L put w=x^(1/5). Take B to be F together with these new
+forbidden primes through w. Then
+    z(B) >= 12 exp(-0.51) 4^(-1/5) (t/(15L))^(4/5).
+Also M_B<log w=t/5 by (3.22) applied to all primes through w. Thus
+u-M_B>=t/4. The numerator after dropping Q is at most 1.01 x.
+Partial summation to infinity, dropping the negative endpoint, now gives
+the upper bound for the reciprocal sum of S above Y^45:
+    0.001 + (1.01*4/12) exp(0.51) 4^(1/5) (5/4) 3^(-4/5).
+Here 0.001 covers the integral of Q(x)/x^2 above exp(45L).
+Adding the three previous portions gives a total below 4.79, hence below
+4.8. The constants can be checked directly at L=32 in the displayed
+bounds.
+
+The argument leaves K<=4 without a uniform two-step obstruction, and
+K>=5 is still possible if the support supplies sufficiently many chains.
+The calculation is an analytic proof. The earlier finite omission certificate
+can be rerun with python3 DeletionCofactorSieve.py.
+
+References
+
+J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions
+of prime numbers (1962), inequalities (3.17), (3.18), (3.22) and Theorem 7.
+https://doi.org/10.1215/ijm/1255631807
+The large-sieve and squarefree-weight references, and a kernel-checked
+totient divisibility lemma, are in the preceding checkpoint.
+https://github.com/IvanTrendafilov/open-math-agents/tree/d809bcfec28df11b5287dc1c4c85fd9d43577656/research/oeis-a000961

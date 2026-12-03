@@ -290,3 +290,13 @@ six vertices of this bipartite graph are removed, the left endpoints of
 surviving edges have reciprocal sum greater than 1/100. PrattChains.txt
 contains the analytic proof, PrattChainCertificate.cpp verifies the finite
 bounds, and PrattChainTotient.lean checks the final totient divisibility.
+
+Two-step chains with no restriction on the least prime
+
+For every hypothetical radical with K>=5, the distinct primes q>exp(96)
+which occur in chains r | q-1, q | p-1 between supporting primes r,p
+have reciprocal sum greater than 1/2. Even after all smaller middle primes
+and any large ones of reciprocal sum at most 1/2 are removed, the surviving
+starting indices and ending indices each have reciprocal sum greater than
+sum_{p|N}1/p - 4.8. TwoStepSupports.txt gives the proof by applying the
+large sieve twice. Composite supports with enough such chains remain open.

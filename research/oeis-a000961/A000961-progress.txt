@@ -253,3 +253,14 @@ h(N/p)=1 modulo p for all p|N must be at least 32. The accompanying
 Python certificate checks the endpoints. MultiplierRows.lean checks the
 prime-size and residue-spacing lemmas. The explicit outside-rank bound
 was recorded with the problem desk in note 1052059.
+
+Counting supports with a bounded inverse multiplier
+
+For each fixed upper bound on the least positive inverse h of R modulo N,
+the sum of 1/sqrt(m) over all exceptions with such a radical converges.
+In fact their count through x is at most sqrt(x) times
+exp(-c sqrt(log x log log x)) for an absolute c>0 and sufficiently large
+x (the threshold may depend on the bound for h). SmallMultiplierCount.txt
+gives the written proof from the prime-square and predecessor congruences,
+including the range of growing multipliers for squarefree radicals.
+No restriction on h is available that would rule out every radical.

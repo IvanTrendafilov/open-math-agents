@@ -1,0 +1,74 @@
+A stronger counting bound when the modular inverse is small
+
+Use the notation of TotientRatio.txt. Let h(N) be the least positive
+integer with hR(N)=1 modulo the squarefree support N of a hypothetical
+exception, and put j=(h phi(N)+1)/N. For fixed h,j the number of such
+squarefree N<=x is at most
+    sqrt(x) exp(-c sqrt(log x log log x))
+for all sufficiently large x and an absolute c>0. More generally the
+same estimate with a smaller c holds for the union with
+    h(N) <= exp(c0 sqrt(log x log log x))
+for a sufficiently small absolute c0>0. In particular for each fixed
+upper bound on h the sum of 1/sqrt(m) over all positive exceptions m,
+including arbitrary prime powers on the support, converges.
+
+Progressions and a divisor in the required interval
+
+Fix X/2<N<=X, h and j. By the prime-level identities in TotientRatio.txt,
+each divisor d of N specifies at most one residue class for N modulo
+d^2 lcm(p-1 : p|d). Thus it accounts for at most 1+X/(d^2(P-1)) inputs
+if it contains the largest prime P. Without requiring it to contain P
+the bound 1+X/d^2 still applies. Let L=log X and B=exp(sqrt(L log L)/200).
+We allow h<=B^(1/10) initially. Since j<=h and P^2(P-1)<hjN, we have
+P<sqrt(X)/B for all sufficiently large X, uniformly in the chosen pair.
+
+Suppose first P>2L B^6. Multiply the smallest primes until obtaining
+the first prefix b>=B^2. The preceding prefix is below B^2 and the
+next prime is at most k times that prefix by CriticalExponent.txt.
+Consequently b<=2L B^4 and P does not divide b. Write
+V=sqrt(X) B/P, W=sqrt(X)/B. In the remaining primes multiply in
+descending order, starting with P, until the partial product d0 reaches
+V. This is possible since N/b>V for large X. If d0<=W use d=d0.
+Otherwise d0 has at least two primes since P<W. Its predecessor e has
+P as a factor, lies below V, and exceeds W/P=V/B^2. Thus d=e b exceeds
+V, and is at most V b<=W since b<=P/B^2. In both cases we have
+    P|d,    d<=sqrt(X)/B,    d P>=sqrt(X) B.
+The one-class estimate summed over d<=W now gives O(sqrt(X)(1+L)/B).
+In that sum P is recovered as the largest prime of d.
+
+Small largest prime
+
+If P<=2L B^6, choose a prefix divisor d<=W such that the next prime
+takes the product above W. Then d>W/P, and all its prime factors are
+at most P<=B^7 for large X. It has at least M=floor(L/(16 log B))
+distinct prime factors, since log d>=L/2-8 log B and d is squarefree.
+Mertens' estimate for the reciprocal sum of primes through X gives
+    sum_{d<=X, squarefree, omega(d)>=M} 1/d
+       <= sum_{m>=M} (log log X+O(1))^m / m!
+       <= 2 (e(log log X+O(1))/M)^M.
+For sufficiently large L we have M>=L/(17 log B) and
+log(M/(e(log L+O(1))))> (1/3)log L. The last bound is therefore at
+most exp(-L log L/(52 log B)) < B^(-12). In the sum of 1+X/d^2
+the ones contribute at most W. Since d>W/P, the remainder contributes
+at most sqrt(X) B^8 times this harmonic bound.
+
+Combining the two cases gives O(sqrt(X)(1+L)/B) uniformly for fixed
+h,j in this range. There are at most B^(1/5) pairs, so the union keeps
+an exponential saving. A dyadic sum gives the bound through x using a
+smaller c0 for the upper limit on h: on x^(1/4)<=N<=x this follows from
+log N>=log x/4, and smaller N contribute at most x^(1/4).
+
+For fixed h and arbitrary exponents on the support, the Euler factor at
+s=1/2 has logarithm O(sqrt(log N/log log N)), by the lifting estimate
+in CriticalExponent.txt. This is smaller than the saving. Summing
+dyadically proves convergence at 1/2. For every fixed h the count of
+actual integers m<=x satisfies the same stretched exponential improvement
+to sqrt(x), with a smaller c: split rad(m)>x^(1/5) from smaller radicals,
+and in the latter range use s=1/3, giving x^(7/15+o(1)).
+
+The use of d^2 lcm(p-1) is related to the counting method of Luca,
+Pomerance and Shparlinski for the classical Giuga conjecture. Here the
+prefix exchange supplies the divisor in the required interval, and
+the residue classes use the two prescribed multipliers. Unrestricted
+multipliers still allow the cases in the full A000961 conjecture.
+https://math.dartmouth.edu/~carlp/giugafinal.pdf

@@ -1,0 +1,144 @@
+A necessary dependence among the shifted primes in OEIS A000961
+
+Let S be a finite set of primes at least 5 in which no member divides another
+member minus one. Suppose each p in S can be assigned a distinct prime ell
+that divides p-1. Then sum_{p in S} 1/p < 9/5.
+
+Consequently, a counterexample to the prime-power conjecture must contain
+a subset J for which the integers p-1 (p in J) use fewer than |J| distinct
+prime divisors. These shifted integers are multiplicatively dependent. More
+precisely, one can delete primes of total reciprocal mass greater than 1/30
+from the squarefree support while preserving lcm(p-1). This is a written
+proof with an exact finite computation. The analytic estimates and finite
+computation have not been formalized in Lean.
+
+1. Small assigned primes
+
+Set Y=20000000, P=30000000. For each membership pattern on 5,7,11,13,
+retain potential primes p>=5 up to P which satisfy that pattern and do not
+equal 1 modulo any present named prime. For each prime ell<=Y, find the
+least retained p that equals 1 modulo ell, or use P if none was found.
+The sum of the reciprocals of these values bounds the contribution from
+assigned primes ell<=Y, since each ell can be used once. Taking the maximum
+across the consistent patterns gives an upper bound below 77/100.
+
+ShiftedMatchingCertificate.cpp rounds each reciprocal UP to the next
+multiple of 2^-48. It finds each value twice, first by factoring the
+predecessors and separately by sieving and inspecting the progressions.
+The largest rounded sum is 216657882926951 / 281474976710656, attained
+when 5 and 7 are present and 11 and 13 are absent. Compile with a C++17
+compiler and run without arguments. The program fails if either search
+differs or if the asserted bound fails.
+
+2. Two-prime sieve with a uniform constant
+
+For even k>=2 write P_k(X)=#{ell<=X : ell and k ell+1 are prime}. We claim
+that for t=log X>=16,
+
+    P_k(X) <= (19/2) (k/phi(k)) X/t^2.                         (1)
+
+Take Q=sqrt(X/t) and u=log Q. Discard at most Q integers ell<=Q. The
+remaining primes avoid rho(p) classes at each p<=Q, with rho(p)=1 if
+p|k and 2 otherwise. The Montgomery-Vaughan large sieve, Corollary 1,
+gives an upper bound (X+3Q^2/2)/G, where G=sum_{d<=Q} mu(d)^2 g(d),
+and g is multiplicative with g(p)=rho(p)/(p-rho(p)). In their weighted
+form replace each denominator by its upper bound X+3Q^2/2. If there are
+extra empty classes this only improves the bound.
+
+Put f(d)=mu(d)^2/phi(d) and F(y)=sum_{d<=y} f(d). Splitting squarefree
+d=ab yields terms f(a) v(b) with (a,b)=1 where v(p)=g(p)-f(p). Thus
+v(p)=0 if p|k, and v(p)=p/((p-1)(p-2)) otherwise. For any b, the sum
+of f(a) over a<=y coprime to b is at least (phi(b)/b) F(y): remove the
+prime factors shared with b from a and bound their total weight by
+product_{p|b}(1+1/(p-1)). For (b,k)=1, v(b)phi(b)/b >= f(b) on squarefree
+b. Applying the same removal of factors of k to the decreasing weight
+F(Q/b) gives
+
+    G >= (phi(k)/k) sum_{ab<=Q} f(a)f(b).
+
+Ford's Lemma 2.1 gives F(e^s)>=s+0.3 for s>=0 and F(e^s)>=s+1 for
+s>=log 6. The measure putting masses f(a) at log a therefore dominates,
+in cumulative mass on [0,s], Lebesgue measure plus atoms 0.3 at 0 and
+0.7 at log 6. This cumulative inequality survives convolution with any
+positive measure on [0,infinity), by integration, so it can be applied
+twice. Since u>=2 log 6 the convolution gives the explicit bound
+
+    sum_{ab<=Q} f(a)f(b) >= u^2/2 + 2u + 1 - 1.4 log 6
+                        >= (u+5/4)^2/2.
+
+For the last inequality use u>=6 and log 6<2. The tangent line bound
+log t<=5/2+t/30 follows from log 30<7/2. Hence u+5/4>=29t/60.
+The discarded Q satisfies Q t^2 / X=t^(3/2) exp(-t/2)<1/40 for t>=16.
+Combining gives (1), since (7200/841)(1+3/32)+1/40 < 19/2.
+
+3. The tail of the matching
+
+For an assigned ell>Y write p=k ell+1. Here k is even. For each such pair,
+
+    1/p <= 9/(ell log ell) + (1/k-9/log ell)_+/ell.
+
+Because ell is used at most once, the first terms total at most
+9(1/t0+2/(3t0^3)), t0=log Y. Indeed the Rosser-Schoenfeld bounds
+(3.17)-(3.18) put the prime reciprocal sum at log log y+B+E(y), with
+|E(y)|<=1/(2 log^2 y) for y>=Y. Partial summation over y>Y gives the
+stated bound, including the endpoint error.
+
+For the second terms sum over all primes ell with k ell+1 prime and
+log ell>T0=max(t0,9k). Integrating by parts, omit the nonpositive lower
+endpoint term, then discard the negative part of the integrand. The
+positive part of -d[(1/k-9/t)e^(-t)]/dt is bounded by (1/k-9/t)e^(-t)
+for t>=T0. Thus (1) gives at most
+
+    (19/2)(k/phi(k)) integral_{9k}^infinity (1/k-9/t) dt/t^2
+    = (19/36)/(k phi(k))
+
+for each even k. The Euler product for the sum of 1/(k phi(k)) on even k
+is (2/3) times the product of 1+p/((p-1)(p^2-1)) on odd primes. Its
+partial product including 2/3 through 100 is <0.88 by rational arithmetic.
+For primes p>100, the sum of the increments is at most
+(101/100) sum_{n>100} 1/(n(n-1))=101/10000. Their product is at most
+1/(1-101/10000). Therefore the full sum is <0.9.
+
+Since t0>33/2, the entire large-ell contribution is less than
+
+    9(2/33 + (2/3)(2/33)^3) + (19/36)(9/10) = 489601/479160.
+
+Adding 77/100 gives less than 1.792, proving the claimed bound.
+
+4. Consequences for a hypothetical solution
+
+Let s=sum(1/p), a=product(1-1/p). At a composite-support solution s+a
+is an integer K>=2. Since a<=exp(-s) and s+exp(-s) is increasing on
+[0,infinity), s>11/6 follows from 11/6+exp(-11/6)<2. If 3 is present,
+all other support primes are 2 mod 3 and the row at 3 forces an even
+number of them. Reducing the integer equation modulo 2 gives K odd,
+so K>=3. Hence s>2, a<=exp(-2)<1/3 and s>8/3.
+
+Every subfamily admitting distinct assigned primes has reciprocal sum
+<9/5 after removing 3 if necessary. Thus any such subfamily omits
+reciprocal mass greater than 11/6-9/5=1/30 if 3 is absent, and greater
+than 8/3-9/5-1/3=8/15 if 3 is present. In particular S has no such
+assignment. Hall's marriage theorem produces the claimed subset J. Columns
+of prime valuations of the p-1 in J lie in fewer than |J| coordinates,
+giving a nonzero integer linear relation and hence a multiplicative one.
+
+Choose any inclusion-minimal subset U for which lcm(p-1 : p in U) is the
+same as for all of S. Each p in U has a prime at which its predecessor
+attains a strictly larger valuation than all other predecessors in U,
+since otherwise it could be removed. These witness primes are distinct.
+The mass bounds therefore apply to the simultaneous omission S minus U.
+
+Sources
+Montgomery and Vaughan, The large sieve, Mathematika 20 (1973), Corollary 1.
+https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf
+Kevin Ford, An explicit sieve bound and small values of sigma(phi(m)), Lemma 2.1.
+https://www.ford126.web.illinois.edu/wwwpapers/sigphi.pdf
+J. Barkley Rosser and Lowell Schoenfeld, Approximate formulas for some functions
+of prime numbers, Illinois J. Math. 6 (1962), inequalities (3.17)-(3.18).
+https://doi.org/10.1215/ijm/1255631807
+
+ShiftedGenerators.lean kernel-checks the two combinatorial implications:
+a minimal lcm family admits distinct prime representatives, and absence of
+representatives yields a subfamily violating Hall's inequality. Both named
+lemmas use only propext, Classical.choice and Quot.sound. The 9/5 bound
+itself uses the analytic and exact computational proof above.

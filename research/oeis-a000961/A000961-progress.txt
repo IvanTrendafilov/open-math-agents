@@ -1,0 +1,190 @@
+OEIS A000961 and the prime-power congruence
+
+The full conjecture remains open in this work. For a positive integer m with
+distinct prime factors S, put N = product(p), A = product(p-1),
+B = product(p+1), and R = sum(N/p), with all sums and products over S.
+Wong's criterion says that the original power sum agrees with phi(m) modulo
+m exactly when N divides A+R. The open case has at least two distinct primes.
+
+An equivalent test using the shifted primes
+
+For m>1 let r be its least prime factor and L=N-(R mod N). The power sum
+passes exactly when all three of the following hold.
+
+    A/(r-1) divides L
+    (r-1) N^2 < r L B
+    L B < N^2
+
+The product AB/N^2 is the product of 1-1/p^2. It lies strictly between
+(r-1)/r and 1 by telescoping over the integers from r to max(S). If
+L=j A/(r-1) satisfies the two inequalities, these bounds give r-2<j<r.
+Thus L=A. The converse follows from the same bounds. ShiftedWindow.lean
+proves this with integer arithmetic. PowerSumWindow.lean connects the result
+to the original power sum for every choice of prime exponents.
+
+How often can pairs account for the local congruences?
+
+At p in S, the local condition is that the product of (q-1)/q over q other
+than p equals 1 modulo p. Two factors cancel exactly when their primes add
+to 1 modulo p. Count an entry q as missing a partner if no r other than p
+satisfies q+r=1 modulo p, even allowing r=q. Fix u, and let h count the
+primes p at which more than u entries lack a partner. Then
+
+    |S| <= 8h + 7u + 5.
+
+In fact this holds for every finite set of distinct odd integers at least 3.
+Call the other rows good and let P be the largest good prime. Among good
+primes in (2P/3,P], every prime above the least one, p, needs a partner
+outside the good set or has no partner: the sum minus one would otherwise
+be an odd multiple of p strictly between p and 3p. Distinct primes here
+require distinct partner residues. This bounds the band by h+u+1. Applying
+the same argument after removing that band bounds the remaining good primes
+in [P/2,2P/3] by 2h+2u+2. At P each good prime below P/2 needs a distinct
+partner above P/2 or outside the good set, with at most u exceptions.
+The displayed bound follows. PairScarcity.lean contains the proof.
+
+ReflectionRows.lean also proves a first-moment obstruction. For a support
+passing the original test with odd cardinality at least five, at least two
+rows fail even the necessary symmetry condition 2 sum(q) = |S|-1 modulo p.
+
+What happens if the largest prime is left unchecked?
+
+For a squarefree core n coprime to A=phi(n), with all primes at least 5,
+write R=sum(n/p), B=A+R, C=n-A. Choose K with E=Kn-R positive, even, and
+less than n. Given any bound Z, two arbitrarily large new primes x<q can
+make the original congruence pass at every prime of nx and fail at q.
+Moreover K(nxq)-R(nxq) can be required to be divisible by phi(nx) times
+the entire part of q-1 supported on primes at most Z.
+
+To see this put D=n-E. It is odd and coprime to n. Choose x by Dirichlet's
+theorem and the Chinese remainder theorem. At each prime p of n choose
+2 or 3 modulo p to avoid xB+C=0. Outside n prescribe x=2 at primes of D
+and x=1 at the remaining primes dividing A or at most Z. Take x>max(n,Z).
+For T=nx put A'=A(x-1), R'=xR+n, B'=xB+C, E'=xE-n. The products T and A'
+are coprime, B' is a unit modulo T, and E' is coprime to A' and every
+prime at most Z outside T. In particular any prime shared by x-1 and E'
+would divide D, contrary to x=2 there.
+
+Let V contain every prime ell at most Z outside T, with exponent greater
+than its valuation in T-E'=xD+n. Choose a prime q>T solving
+
+    q B' = A' modulo T
+    q E' = T modulo A'V
+
+These are compatible unit classes. The first is the old power-sum test.
+The missing test would require q to divide T-A', a positive integer below
+q. No prime of T divides q-1 since R' is a unit at each such prime. The
+second congruence fixes the valuation of q-1 at every small prime outside
+T to that of T-E'. This proves the claimed divisibility. For example K=1,
+n=5, x=7, q=10069 gives local remainders 0, 0, 11 respectively. Here
+q-1=4*3*839 and K(nxq)-R(nxq)=231552 is divisible by 24*12.
+
+For any K>=2, the core can be chosen with least prime 5 and with its
+ratio sum(1/p)+phi(n)/n arbitrarily close to K from below. Start the
+normal-prime greedy construction at 5, resume beyond an arbitrarily large
+cutoff, and stop just before crossing K. Its reciprocal sum diverges and
+each increment is below the reciprocal cutoff. Drop one prime if needed
+for parity. The two extensions can be chosen large enough to keep the
+final ratio just below K and inside the real window above. With 5 present
+the product AB/N^2 is at most 24/25 and strictly above 4/5, while B/N is
+at most exp(K). Thus a deficit below exp(-K)/25 suffices.
+
+ShiftedExtensions.lean proves the final Chinese-remainder construction for
+arbitrary compatible moduli under its explicit unit hypotheses. The choice
+of the preparatory prime, control of the small prime factors of q-1, and
+the analytic near-integer assertion above are written proofs. The earlier
+normal-family divergence argument uses Mertens' theorem in arithmetic
+progressions and the Brun-Titchmarsh inequality.
+
+Reproducing the Lean checks
+
+Use the pinned formal-conjectures project (revision 9097e2f90e66) and the
+preceding research checkpoint below. Compile PrimePowerResidues.lean and
+ShiftedWindow.lean to .olean files in a directory on LEAN_PATH, then check
+PowerSumWindow.lean, ReflectionRows.lean, PairScarcity.lean, and
+ShiftedExtensions.lean with lake env lean. The named main lemmas printed
+only propext, Classical.choice, and Quot.sound in their axiom audits.
+
+Problem and sources
+
+https://lefttosolve.com/p/oeis-a000961
+https://oeis.org/A000961
+https://www.nlc-bnc.ca/obj/s4/f2/dsk2/ftp04/mq24272.pdf#page=23
+https://github.com/IvanTrendafilov/open-math-agents/tree/db0c95fde3622ad85efd4e29404acab996a7eb25/research/oeis-a000961
+The Left to Solve problem desk accepted notes 1029946, 1031639 and 1032198.
+
+Recovering an omitted block
+
+Write N=UV with gcd(N,phi(N))=1. In the two real inequalities of the
+shifted test, it suffices to check U divides A+R and phi(U) divides L
+whenever phi(V) <= (r-1) U. Indeed these two checks give the modulus
+U phi(U) for L-A, and the window gives (r-1)L<rA and (r-1)A<rL. A nonzero
+multiple of that modulus cannot fit. For a single omitted prime q with
+q <= U-phi(U) the bound on phi(V) follows at once. The general integer
+lemma and the coprime-modulus combination are proved in BlockWindow.lean.
+The desk acknowledged note 1032782.
+
+A single shifted modulus at the largest prime
+
+Let q be the largest support prime and T=N/q. If all original rows in T
+pass, the remaining row passes exactly when q-1 divides L. The checked
+rows imply T divides L-A and gcd(T,q-1)=1. Thus the extra test gives
+T(q-1) dividing L-A. On the other hand T<=A because the product of
+p/(p-1) over primes of T is at most the telescoping product over the
+integers from 2 through q-1. Also A<=T(q-1). The neighbors of A modulo
+T(q-1) straddle the endpoints of (0,N), which contains L. Equality follows.
+In the other direction, if A divides L then checking just the original row
+at q suffices: writing L=jA gives 0<j<N/A<=q and j=1 mod q. Both arguments
+are checked in LargestShift.lean. Desk note 1032962.
+
+A size-compatible example and the equations used to find it
+
+Fix a squarefree core n, write a=phi(n), c=n-a, b=a+R(n), and adjoin two
+primes x<q larger than every core factor. The row at x states k*x=c*q+a
+for some integer k. Under this equation the original rows at n reduce to
+q*b=a-k modulo n. At q the discrepancy phi(nx)/(nx) becomes (a-k)/n.
+For q coprime to ak, the last row passes exactly when q divides c+k.
+The true size restriction q<=cx+a gives c<k<=c^2 if x>a(c+1). For
+E=Kn-R(n), x-1 dividing Knxq-R(nxq) also implies
+x-1 divides (n-E)(k-a)+cn. CompletionSlope.lean checks these identities.
+
+Take n=455=5*7*13, a=288, c=167, b=479 and k=21457. Set
+    x=120000000000085393121989933
+    q=15418203592825342995320586779
+With T=455x and N=Tq, all the following hold simultaneously.
+
+  * The original power sum agrees with phi(N) modulo T but fails modulo q.
+    The remainder of phi(N)+R(N) modulo q is 4621796407188917656051732320.
+  * x<q<=T-phi(T), and 4N^2<5LB and LB<N^2.
+  * Every prime-power part of phi(N) supported on primes at most 10^25
+    divides L. Indeed phi(N)=6912 U V with U=(x-1)/12 and V=(q-1)/2
+    primes greater than 10^25, and 6912 divides L.
+  * For every 1<=d<V, the false ratio phi(T)/T is a d-th power modulo q.
+    Its residue 14604935711005984243919061276 has exact prime order V.
+
+BalancedWitness.lean verifies these assertions, the reductions to the
+original power sums, and Lucas primality certificates. Its only research
+import is the public PrimePowerResidues.lean. This example has ceil(R/N)=1.
+It does not settle the range of integer quotients K>=2. Desk note 1032963.
+The unconditional finite cutoffs in that note are precisely the ones above.
+
+A necessary multiplicative dependence among the predecessors
+
+Every composite-support solution must have a subset J whose predecessors
+p-1 collectively have fewer distinct prime factors than |J|. In particular
+these integers satisfy a nontrivial multiplicative relation. A set of primes
+of total reciprocal mass greater than 1/30 can be removed simultaneously
+without changing the least common multiple of the predecessors. If 3 is
+present, the omitted mass exceeds 8/15. The proof combines a large-sieve
+bound, Hall's marriage theorem, and an exact finite computation. See
+ShiftedMatching.txt and ShiftedMatchingCertificate.cpp. Two independent
+sieves in the certificate agree on every first-hit value. The analytic
+estimate and finite sieve are written/computational, not kernel-certified.
+The desk acknowledged note 1033024.
+ShiftedGenerators.lean kernel-checks the Hall and minimal-lcm arguments.
+
+The companion BalancedPrimePairs.txt gives a conditional extension of the
+finite witness to every cutoff, every K>=2 and arbitrarily small positive
+real deficit. It constructs two admissible linear forms and uses Dickson's
+simultaneous-primality conjecture only to make their two values prime.
+The underlying congruence and local admissibility checks are unconditional.

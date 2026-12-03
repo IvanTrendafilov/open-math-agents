@@ -201,3 +201,14 @@ contains the written proof from an explicit S-unit bound and a 2-adic
 logarithm estimate. DeletionCofactors.lean checks the arithmetic identities.
 DeletionCofactorSieve.py and PrivatePredecessorCertificate.cpp reproduce
 the two finite bounds.
+
+Rank and size of the deletion cofactors
+
+For any group of positive rationals of multiplicative rank at most 60,
+the primes p>=5 whose deletion cofactor b_p lies outside the group have
+reciprocal sum greater than 1/100. At least 61 cofactors are therefore
+multiplicatively independent. As k tends to infinity the rank is at least
+(1/4)log_2 k-O(log log k). DeletionRank.txt contains the proof and the
+remaining gap. DeletionRankCertificate.py verifies the explicit numerical
+bound. DeletionRank.lean checks the independence criterion. The argument
+still allows composite supports with sufficiently many independent cofactors.

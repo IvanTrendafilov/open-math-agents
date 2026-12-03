@@ -1,5 +1,9 @@
 # Counting possible exceptions to OEIS A000961
 
+The full Ordowski–Resta conjecture remains open here. The [progress index](A000961-progress.txt) covers the written proofs, Lean lemmas and reproducible certificates on this branch. The [character-product bound](CharacterProducts.txt) gives the restrictions on every hypothetical radical. The [squareclass finiteness argument](SquareclassFiniteness.txt) gives the separate result for the parts of the deletion quotients coprime to the radical and its totient.
+
+## Earlier checkpoint
+
 Let E(x) count integers up to x having at least two distinct prime factors whose power sum with exponent φ(m) is congruent to φ(m) modulo m. Lean verifies that E(x) is at most a constant times x^(2/3) log^6(2x). The theorem includes integers with repeated prime factors. Whether E(x) is zero for every x remains open.
 
 - [Written proof](Counterexample-count.txt) gives the counting argument and its consequence that the sum of m^(−s) over all exceptions converges for every s > 2/3.

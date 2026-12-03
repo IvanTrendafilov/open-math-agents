@@ -1,0 +1,119 @@
+More than seventeen billion squareclasses in every hypothetical radical
+
+For a squarefree composite radical N satisfying the Ordowski–Resta test
+put A=phi(N), C=N-A and g_p=(N/p-phi(N/p))/p. Let V_p be the rational
+squareclass of (p-1)g_p. Every one of the following families omits
+support primes p>=5 whose reciprocal sum exceeds 1/100:
+
+* any 2^34 individual squareclasses;
+* any coset of a binary squareclass group of rank at most 4096.
+
+Consequently a counterexample needs at least 17,179,869,185 distinct V_p
+and at least 4,097 independent ratios V_p/V_r modulo rational squares.
+Both bounds apply to individual radicals, including at the smallest
+possible quotient K. These V_p include the shifted prime factor p-1.
+The different finiteness theorem for the fully stripped classes d_p is
+in SquareclassFiniteness.txt. The conjecture permits radicals with the
+required large number of independent classes.
+
+1. Using all pairs in matching classes
+
+Let T be the support primes >=5 belonging to the family being tested,
+and n=n(X) their count through X. The local identity is
+    p(p-1)g_p = C modulo q        for every other supporting prime q.
+Therefore if an even number of input primes have product of their V_p
+equal to a squareclass identity, the product of those primes has
+Legendre sign +1 at every supporting q outside the inputs.
+
+Suppose first that at most B>=2 classes occur. Take as coefficients
+the indicators of products pr of distinct primes from the same class,
+both <=X in T. If the class sizes are m_i then the number of such
+products M=sum binomial(m_i,2) is at least n(n-B)/(2B). They are all
+distinct by unique factorization. Each product gives +1 for n-2 of
+the Legendre characters at q in T through X, and zero for the other
+two. The average character sum is M(1-2/n). By Cauchy-Schwarz and
+the primitive-character large sieve (length X^2, level X),
+    n M^2 (1-2/n)^2 <= 2 X^2 M.
+When n>B this implies (n-B)(n-2)^2<=4B X^2. In all cases
+    n(X) <= B+(4B)^(1/3)X^(2/3).
+With B=2^34 and Y=2^54, partial summation bounds the reciprocal tail
+above Y by B/Y+3(4B/Y)^(1/3) = 2^(-20)+3/64 < 0.047.
+
+2. Products of subsets in a coset of rank h
+
+Choose a positive integer s. If n>=4s^2 there are H=binomial(n,s)
+s-element subsets of the n input primes. Their products of V_p fall
+in at most 2^h classes, since the V_p start in a single coset of a
+rank-h subgroup. Count ordered pairs of subsets whose products land
+in the same class. The total M is at least H^2/2^h by Cauchy-Schwarz.
+Use their products of all 2s input primes as large-sieve indices.
+Overlaps are allowed, and repeated primes are retained in the product.
+Each coefficient counts its representations; it is nonnegative, at most
+binomial(2s,s)<=4^s by unique prime factorization. Thus the sum of
+squared coefficients is at most 4^s M.
+
+As moduli take the H products of s distinct members of T through X.
+The product of their Legendre characters is primitive modulo the odd
+squarefree product. For an input pair the character is +1 whenever the
+modulus avoids all its primes and 0 otherwise. A random s-element
+modulus meets a given union of at most 2s primes with probability
+at most 2s^2/n<=1/2 by the union bound. The average character sum is
+at least M/2. Using level X^s and coefficient length X^(2s) now gives
+    H M^2/4 <= 2X^(2s) 4^s M,
+    H^3 <= 8 X^(2s) 4^s 2^h.
+Since binomial(n,s)>= (n/s)^s, this proves for all n
+    n(X) <= 4s^2 + s 2^((3+2s+h)/(3s)) X^(2/3).
+For h=4096 take s=1024. The coefficient is 4096 times 2^(1/1024),
+less than 4100. At Y=2^54 the tail is at most
+    4s^2/Y + 3*4100/Y^(1/3) < 0.047.
+
+For a growing rank h one can take s=h+1 and Y=(h+2)^6; the tail
+above Y is then o(1). The uniform estimate for normal prime families
+in LongPrimeChains.txt bounds the reciprocal sum through Y by
+log log log Y+o(1) when that sum grows. Thus any coset of rank h
+accounts for at most log log log h+o(1) reciprocal mass as h tends
+to infinity. For the affine rank of all V_p this gives
+    log log h >= (1-o(1)) exp(K)       as K tends to infinity,
+using K=sum 1/p + A/N and A/N<=exp(-sum 1/p).
+
+3. A finite bound through 2^54 for either family
+
+CharacterProductsCertificate.cpp uses integer upper weights ceil(2^40/p)
+for all primes from 5 through 10^6. It branches on membership of the
+twelve primes from 5 to 43 in T. The local test gives normality: no
+supporting prime divides another one minus 1. Discard inconsistent
+masks and exclude every absent fixed prime and every successor of a
+present one. Between eligible primes with p|q-1, subtract a weight
+using the remaining budgets at both endpoints. Since one endpoint is
+absent, these weights give a valid deduction from the initial upper
+capacities. The computation includes both odd residue classes modulo 4.
+
+For the interval (x0,Y], x0=10^6, use any prefix P of the list of
+present primes. A candidate avoids 1 modulo each r in P. The upper
+Bonferroni bound uses all primes, subtracts the sums at 1 modulo r,
+and adds the sums at 1 modulo rt for distinct r,t in P. Every modulus
+is at most 43*41, within the 10^5 range of Corollary 1.7 of Bennett,
+Martin, O'Bryant and Rechnitzer. As in SquareclassRank.txt, partial
+summation gives error <0.0021 per included progression, including
+the unrestricted term. The main coefficient
+    1-sum_r 1/(r-1)+sum_(r<t) 1/((r-1)(t-1))
+is nonnegative by the same Bonferroni bound on uniform reduced classes.
+Its common logarithmic factor is <1 because
+54 log 2 / log(10^6) < 54*0.694/13.8 < e.
+Round subtracted weights down and added terms up. Take the smallest
+upper bound over the prefixes and add the tail 0.047. The largest total
+over all masks is 2009508072745/1099511627776 < 1.83. The supporting
+primes >=5 have reciprocal sum >1.84 as shown in SquareclassRank.txt.
+This proves both exclusions.
+
+Reproduction: compile CharacterProductsCertificate.cpp with a C++17
+compiler and run it without disabling assertions. The character-product
+argument and its application of the published large sieve are written
+proofs; the finite calculation uses directed integer rounding.
+
+K. Kedlaya, The multiplicative large sieve inequality, Theorem 16.2.
+https://kskedlaya.org/ant/chap-largesieve2.html
+M. Bennett, G. Martin, K. O'Bryant, A. Rechnitzer, Corollary 1.7.
+https://arxiv.org/abs/1802.00085
+Earlier bounds, local identities and normal-family estimates.
+https://github.com/IvanTrendafilov/open-math-agents/tree/bab4f56660cfc6fb377a9757067486399b4e044b/research/oeis-a000961

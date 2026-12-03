@@ -362,3 +362,15 @@ number B as K tends to infinity. SquareclassRank.txt contains both proofs
 and a bound relating repeated classes to the prime powers in N-phi(N).
 SquareclassRankCertificate.cpp verifies the finite sieve and
 CototientSquareclasses.lean checks separation at a large prime factor.
+
+Using products of matching squareclasses
+
+Every hypothetical counterexample requires at least 17,179,869,185
+distinct squareclasses of (p-1)g_p and 4,097 independent ratios of
+such values modulo squares. Outside any 2^34 classes, or any coset
+of rank at most 4096, the indices p>=5 have reciprocal sum >1/100.
+CharacterProducts.txt proves the bounds using the primitive-character
+large sieve, and CharacterProductsCertificate.cpp contains the exact
+finite certificate. As K grows the affine rank h satisfies
+log log h >= (1-o(1)) exp(K). No argument here excludes a radical
+meeting these requirements.

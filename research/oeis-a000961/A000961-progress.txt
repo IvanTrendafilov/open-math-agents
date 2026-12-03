@@ -325,3 +325,17 @@ ring Q[p_1,...,p_k,F]. Bounded functions with that property are polynomials
 in F. RowPolynomialRigidity.txt gives the proof, RowPolynomial.py the
 test and a finite witness, and PrecisionExtension.lean the checked prime
 extension. The full classification of supports remains open.
+
+Higher precision at the supporting primes
+
+Write t_p for the exponent of p in N/p-phi(N/p). A composite radical
+passes exactly when every t_p>=1. At least one t_p must equal one. The
+product of the primes with t_p=1 is exactly the reduced denominator of
+(1-phi(N)/N)^2-sum 1/p^2, a rational number strictly between zero and one.
+More generally, if J_b is the product of the primes with t_p<b and
+k+1>=floor(b/2), a signed moment determinant gives
+log J_b >= (1/8-o(1)) b log b as b tends to infinity. With J_b bounded,
+the squarefree count through x is O(x^(2/(b+2)) times a power of log x).
+LiftMoments.txt contains the written proofs, LiftMoments.py the exact
+rational checks and LiftSpacing.lean three audited arithmetic lemmas.
+The case with ordinary passage only at many primes is still open.

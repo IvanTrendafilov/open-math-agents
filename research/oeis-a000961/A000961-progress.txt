@@ -374,3 +374,7 @@ large sieve, and CharacterProductsCertificate.cpp contains the exact
 finite certificate. As K grows the affine rank h satisfies
 log log h >= (1-o(1)) exp(K). No argument here excludes a radical
 meeting these requirements.
+For a coset of rank h, the count n of its indices through X times the
+count of all support primes through X is O_epsilon((h+1)^2 X^(1+epsilon)).
+This sharper asymptotic estimate uses squarefree products and the
+quadratic large sieve in section 4 of CharacterProducts.txt.

@@ -117,3 +117,51 @@ M. Bennett, G. Martin, K. O'Bryant, A. Rechnitzer, Corollary 1.7.
 https://arxiv.org/abs/1802.00085
 Earlier bounds, local identities and normal-family estimates.
 https://github.com/IvanTrendafilov/open-math-agents/tree/bab4f56660cfc6fb377a9757067486399b4e044b/research/oeis-a000961
+
+4. A square-root estimate uniform in the rank
+
+There is a stronger asymptotic estimate, with an unspecified constant
+depending only on epsilon. Let T be any subset of the supporting primes
+through X whose V_p lie in one coset of rank h, put n=|T|, and let m
+count ALL supporting primes through X. Then for each epsilon>0,
+    n m <<_epsilon (h+1)^2 X^(1+epsilon).
+In particular n <<_epsilon (h+1) X^(1/2+epsilon). The explicit results
+above use the elementary large sieve with its stated constant instead.
+
+Take s=h+1. If n<=s or m<=8s^2 the product bound follows from n,m<=X.
+Otherwise let R_j count the 2j-element subsets of T whose product of
+V_p is the identity squareclass, including R_0=1. Counting pairs of
+s-element subsets with the same product class by their symmetric
+difference gives the exact formula
+    M=sum_(j=0,...,s) R_j binom(2j,j) binom(n-2j,s-j).
+A binomial coefficient with infeasible parameters is zero. Indeed the
+symmetric difference is divided into two j-element parts; the common
+part then lies outside it. As before M>=binom(n,s)^2/2^h. Thus for
+some j,
+    n^(s+j) <= c^s s^(s+j) R_j                              (1)
+with an absolute constant c. Use binom(n,s)>=(n/s)^s,
+binom(2j,j)<=4^s, and binom(n-2j,s-j)<=(en/(s-j))^(s-j),
+with value 1 when j=s. The factor (s/(s-j))^(s-j) is at most e^j,
+and s+1 and 2^h are absorbed into c^s. For j=0 this already gives
+n<=cs and the result follows.
+
+For j>=1 all R_j products of the 2j selected primes are distinct odd
+squarefree integers <=X^(2j), so take indicator coefficients on them.
+Use as moduli products of 2j distinct members of the full m, also odd,
+squarefree and <=X^(2j). Each term is +1 unless the chosen sets meet,
+in which case it is zero. The probability of intersection is at most
+4j^2/m<1/2. Cauchy-Schwarz and Heath-Brown's quadratic large sieve
+from SquareclassFiniteness.txt give, for every delta>0,
+    binom(m,2j) R_j <= C_delta X^(2j(1+delta)),
+where C_delta is independent of j and s (apply the sieve with epsilon
+delta/2 to these two lengths). Combining with (1), and using
+binom(m,2j)>=(m/(2s))^(2j), gives, with a larger constant D_delta,
+    (n/(D_delta s))^(s+j) (m/(D_delta s))^(2j)
+        <= X^(2j(1+delta)).
+When n<=D_delta s the claimed bound is immediate. Otherwise s+j>=2j
+and taking the 2j-th root proves it. This argument retains only
+squarefree indices by counting overlaps first.
+
+All these restrictions still permit first-order passage at every prime.
+An exclusion of the high-rank case, or an explicit radical passing all
+the original rows, would settle the remaining direction.

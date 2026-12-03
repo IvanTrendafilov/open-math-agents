@@ -1,0 +1,141 @@
+Long prime chains and the totient of a hypothetical radical
+
+For a finite normal set S of odd primes, put
+    D = product_{p in S} (p-1)/(p-2).
+Normality means that no member divides another member minus one. For each
+integer 0<=d<=D/20 consider increasing chains of primes with d+2 steps.
+Each prime in the chain divides the following prime minus one, and both
+endpoints belong to S. The primes immediately before the final endpoint,
+counted distinctly across all such chains, have reciprocal sum at least
+    D-10d-o(D)
+uniformly as D tends to infinity. In fact they can be required to exceed
+a number Y_d with log log Y_d >= 10d+(1-o(1))sqrt(D); the first endpoint
+can be required to lie in the initial segment on which the product first
+reaches sqrt(D).
+
+For every d in this range, the number of these intermediate primes is at
+least exp(exp((1-o(1))D)). For a composite radical N satisfying the
+Ordowski–Resta congruence, s=sum_{p|N}1/p and K=s+phi(N)/N give
+D>=exp(s)>=(1-o(1))exp(K) as K grows. In particular very large K forces
+a prime chain between supporting primes of length at least
+(1-o(1))exp(K)/20. The radical and its j-th iterated totient have a common
+prime for every integer 2<=j<=floor(D/20)+2 once D is sufficiently large.
+The assertion is asymptotic and gives no numerical onset. The separate
+file TwoStepSupports.txt gives an explicit bound for length two and K>=5.
+
+1. Counting primes which avoid specified predecessors
+
+For any set F of odd primes put D_F(x)=product_{p<=x in F}(p-1)/(p-2).
+Write U_F(x) for the number of primes q<=x with no member of F dividing
+q-1. Uniformly over all such F, for x>=exp(10),
+    U_F(x) <= 40x/(log x D_F(x)).                                      (1)
+Indeed apply Ford's Theorem 1 to the complementary set of allowed
+predecessors, which contains 2. Its product H(t)=product_(p allowed,
+p<=t)(1-1/p) is decreasing. Ford's integral is at least
+H(x)(log x)^2/8, by bounding H(t) below by H(x) before integrating
+log(t)/t up to sqrt(x). The unrestricted reciprocal Euler product is
+less than 2 log x in this range by Rosser and Schoenfeld. The ratio
+between D_F(x) and product_(p<=x in F) p/(p-1) is at most 2: multiply
+(n-1)^2/(n(n-2)) over all integers n>=3 and telescope. These bounds
+give (1), even allowing a factor 1+1/log x in the numerator.
+
+When F is normal there is also a sharp leading constant in this upper bound:
+    U_F(x) <= (1+o(1)) x/(log x D_F(x))                                 (2)
+uniformly as D_F(x) tends to infinity. Fix a large constant b. By Mertens'
+product bound D_F(x)/D_F(x^(1/b))=O_b(1). Since the primes in F themselves
+avoid F, (1) and partial summation bound the reciprocal mass of F in
+(x^(1/b),x] by O_b(1/D_F(x^(1/b))). The same holds for the sum of the
+logs of their product factors, since log((p-1)/(p-2))<=1/(p-2).
+Thus D_F(x^(1/b))/D_F(x) tends to 1 for every fixed b in this limit.
+
+Apply the upper fundamental lemma of the sieve to the shifted primes q-1
+with q<=x, using just the forbidden primes in F through x^(1/b). The
+density on a squarefree divisor m of their product is 1/phi(m), since
+q=1 mod m is a reduced class. The sieve dimension is at most one with
+absolute constants: the partial reciprocal products for these densities
+are bounded by those over all odd primes, which obey the dimension-one
+bound by Mertens and the convergent correction product. Use level x^(1/3).
+The upper sieve coefficients have absolute values at most one, so
+Bombieri–Vinogradov bounds the total remainder by O_A(x/(log x)^A) for
+any fixed A. The main term is at most (1+epsilon_b)Li(x)/D_F(x^(1/b))
+where epsilon_b tends to zero as b grows. The error is negligible since
+D_F(x)=O(log x). First choosing b for an arbitrary accuracy and then taking
+D_F(x) large proves (2). No uniform distribution in an individual growing
+progression has been assumed.
+
+2. How quickly the product can increase
+
+Write D(x)=D_S(x). For X>=Y and D(Y) tending to infinity, uniformly,
+    D(X)-D(Y) <= (1+o(1))log(log X/log Y)+o(1).                         (3)
+At p in S the jump is exactly D(p)/(p-1). On (Y,X] one can replace the
+denominator by p at a relative cost at most 1+1/(Y-1). For each such p,
+    D(p)/p <= D(X)/X + integral_p^X D(t)/t^2 dt.
+This follows by partial summation, since all jumps of D are positive.
+Sum the inequality, apply (2) to the counting function of S, bounded by
+U_S, and integrate dt/(t log t). The endpoint is O(1/log X). All errors
+are uniform for X>=Y as D(Y) grows. In particular D(X)<=(1+o(1))log log X
+when D(X) grows: for each fixed accuracy start (3) at the first prime that
+crosses the fixed product threshold required by (2). Its product is at
+most twice that threshold.
+
+3. Generating successive links
+
+Let Y be the first supporting prime where D(Y)>=sqrt(D). Its product
+is (1+o(1))sqrt(D), since Y grows. Put Y_0=Y and let R_0 be the support
+through Y. If d>=1, set log log Y_i-log log Y_(i-1)=10 for i=1,...,d-1
+and make the final increment 10+sqrt(D). Let R_i consist of primes q
+in (Y_(i-1),Y_i] whose predecessor q-1 has a prime divisor in R_(i-1).
+Every q in R_i ends a chain of exactly i steps from R_0.
+
+Uniformly for x>=Y_(i-1), at most 0.05x/log x primes through x avoid
+R_(i-1). This follows by induction from (1). Initially D_R0>=sqrt(D).
+Whenever the asserted count holds, the prime Mertens theorem and partial
+summation show that the reciprocal mass defining the next R_i is at least
+0.95 times the increment of log log Y minus o(1). The absolute endpoint
+errors are uniformly small on every interval above Y. Each ordinary
+increment therefore gives mass >9, and product at least exp(9)>40/0.05.
+The final increment gives a product tending to infinity. This argument
+does not accumulate an error over the d intervals: each step only needs
+the same fixed lower bound for its predecessor. For d=0 use R_0 itself.
+In every case (1) bounds the count of primes avoiding R_d above Y_d by
+eta x/log x with eta=o(1), uniformly in d. Also
+    log log Y_d >= 10d+(1-o(1))sqrt(D)
+by (3) at Y and the interval definitions.
+
+4. Forcing many final intermediate primes
+
+Let C be the primes q>Y_d for which some r in R_d divides q-1 and q divides
+p-1 for some p in S. Write H=sum_{q in C}1/q. Let B consist of all primes
+q>Y_d having a predecessor in R_d but lying outside C. No member of B
+divides p-1 for any p in S. Mertens and the estimate with eta show that
+for x>=Y_d the reciprocal mass of B through x is at least
+    (1-eta)log(log x/log Y_d)-H-O(1).
+Apply (1) to B, using D_B(x)>=exp(sum_{q<=x in B}1/q). Partial summation
+to infinity bounds the reciprocal mass of S above X>=Y_d by
+    O(exp(H-(1-eta)log(log X/log Y_d))).
+Choose log(log X/log Y_d)=(H+sqrt(D))/(1-eta). This makes
+D(X)=(1-o(1))D. If H>2D the claimed lower bound for H already holds.
+Otherwise (3) from Y to X gives
+    D-o(D) <= 10d+H+o(D),
+since the initial and final product buffers cost only O(sqrt(D)) and
+eta*H=o(D). This proves the claimed reciprocal sum, uniformly in d.
+
+Finally, if J is the number of these distinct q, the portion above J^2
+has reciprocal sum at most 1/J. Since H>=D/2-o(D), J^2>Y_d for large D.
+Bounding the mass between Y_d and J^2 by that of all primes gives
+    log log(J^2) >= log log Y_d+H-O(1) >= D-o(D).
+This proves the cardinality estimate. A prime chain of length j ending
+at a divisor of N starts at a divisor of the j-th iterate of phi(N):
+apply phi(q)=q-1 and phi(q)|phi(n) when q|n, then induct. The companion
+Lean file verifies this last assertion. The asymptotic estimates are
+written analytic arguments.
+
+References
+
+K. Ford, An explicit sieve bound and small values of sigma(phi(m)), Theorem 1.
+https://www.ford126.web.illinois.edu/wwwpapers/sigphi.pdf
+D. Koukoulopoulos, The Distribution of Prime Numbers, Theorems 18.9 and
+19.1, for Bombieri–Vinogradov and the fundamental lemma with bounded weights.
+https://dms.umontreal.ca/~koukoulo/documents/publications/primes.pdf
+For the explicit two-step case and its elementary dependencies, see
+https://github.com/IvanTrendafilov/open-math-agents/tree/0b05ad30de71511c47e55aec89268ded5d54b813/research/oeis-a000961

@@ -300,3 +300,14 @@ and any large ones of reciprocal sum at most 1/2 are removed, the surviving
 starting indices and ending indices each have reciprocal sum greater than
 sum_{p|N}1/p - 4.8. TwoStepSupports.txt gives the proof by applying the
 large sieve twice. Composite supports with enough such chains remain open.
+
+Long chains between supporting primes
+
+Let D=product (p-1)/(p-2) on the support. Uniformly as D grows, for every
+0<=d<=D/20 there are prime chains of d+2 steps between supporting primes.
+Their distinct penultimate primes have reciprocal sum at least D-10d-o(D)
+and number at least exp(exp((1-o(1))D)). Since D>=(1-o(1))exp(K) for large
+K, this also gives exponentially long chains in K. LongPrimeChains.txt
+contains the sieve argument and IteratedTotientChains.lean proves the link
+to iterated totient divisibility. No upper bound forbidding those chains
+has been obtained.

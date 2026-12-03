@@ -1,0 +1,154 @@
+Prime divisors of deletion quotients in the Ordowski–Resta conjecture
+
+Assume a counterexample exists. Let S be its set of prime divisors, k its
+cardinality, N their product, A=phi(N), and C=N-A. For p in S define
+
+    g_p = (N/p - phi(N/p))/p,         b_p = g_p / p^v_p(g_p).
+
+These are positive integers. The following restrictions hold for every such
+counterexample, with no hypothesis about the factorization of its quotients.
+
+1. Among the primes p<=k^2 in S, any individual value of b_p occurs at most
+   twice. More than five billion distinct values b_p>1 occur. Every prime
+   factor of b_p is outside S.
+2. The primes p>=5 for which g_p has a prime factor outside N*phi(N)
+   have total reciprocal mass greater than 1/100.
+
+Thus the case in which all deletion quotients factor over the original
+support, or even over the support and all its predecessors, is excluded.
+The argument does not eliminate supports with the required outside factors.
+
+Two exact identities
+
+Wong's criterion gives gcd(N,A)=1 and N|(A+sum_{p in S} N/p). At p it
+gives N/p = phi(N/p) modulo p. A composite support is odd, since 2 would
+divide the predecessor of every other prime. Each g_p is positive and odd.
+Put H_p=p^2 g_p. Then
+
+    H_p + A/(p-1) = C,
+    H_q - H_p = (q-p) phi(N/(pq))      for distinct p,q in S.
+
+In particular 2^(k-2) divides the difference, and (p-1)H_p=Cp-N. For
+any prime ell dividing g_p, the equality p*g_p=N/p-phi(N/p) shows that
+ell divides neither N/p nor phi(N/p): these two numbers are coprime.
+Consequently ell either is p, divides p-1 alone among the predecessors,
+or divides neither N nor A.
+
+An explicit lower bound on the number of small support primes
+
+Write s=sum 1/p, a=A/N, K=s+a. Starting at a singleton and adding a prime
+q increases K by (1-a)/q. Hence a composite passing support has integer
+K>=2. Since a<=exp(-s), s>11/6 follows from 11/6+exp(-11/6)<2 and the
+increase of x+exp(-x) on positive x. If 3 is present, all other primes
+are 2 mod 3. The row at 3 forces their number to be even. Reducing the
+integer equation modulo 2 gives K=k mod 2, so K>=3. It follows that
+s>2 and then s>8/3, since a<=exp(-2)<1/3. In both cases the primes
+at least 5 in S have reciprocal sum greater than 11/6.
+
+DeletionCofactorSieve.py gives a short exact certificate. In the graph
+on primes from 5 through 10^6, join p<q if p divides q-1. Assign an edge
+weight from the remaining budgets floor(2^40/p) at both endpoints. Since
+at least one endpoint is absent from S and the budgets are respected,
+the omitted reciprocal mass is at least 1030806183629/2^40>0.93. Both
+endpoints of every positive edge are checked to be prime by a separate
+Eratosthenes sieve. This weaker cardinality bound can be reproduced without
+the larger conflict certificate in Left to Solve note 1013783.
+
+Let X=4*10^11, M=10^10. Rosser–Schoenfeld (3.18) bounds the sum of prime
+reciprocals through X by log log X + 0.262 + 1/(2 log^2 X). Here
+25<log X<27, log 27<3.3. Subtract the omitted 0.93 and the terms 1/2,1/3.
+If k<=M, the tail beyond X adds at most M/X. The total is then below 11/6.
+Thus k>M. If at most M+2 support primes >=5 lay below or at k^2, primes in
+(X,k^2] would add at most (M+2)/X and those above k^2 less than 1/k.
+These two tails together are less than 0.026. Again the sum would be at
+most 3.3+0.262+0.001-1/2-1/3-0.93+0.026 < 11/6. Thus there are more
+than M+2 such small support primes.
+
+The equation for three equal cofactors
+
+Suppose p<q<r<=k^2 have b_p=b_q=b_r=d. Write H_p=d p^u, H_q=d q^v,
+H_r=d r^w, with u,v,w>=2. Eliminating C,N from the three affine
+identities (p-1)H_p=Cp-N and cancelling d gives
+
+    (r-q)(p-1)p^u + (q-p)(r-1)r^w = (r-p)(q-1)q^v.
+
+Put L=2 log k and x=p^u/q^v, y=r^w/q^v. After division this is
+alpha x + beta y=1 for rational units outside the three primes p,q,r.
+The logarithmic heights of both coefficients are at most 2L. Numerators
+and denominators of x,y are coprime, so their heights are at least the
+respective exponents times log 3. In particular max(u,v,w) is bounded by
+max(h(x),h(y)). Gyory–Yu's explicit S-unit bound, in the form of Theorem A
+of Gyory (2019), has degree 1, four places, regulator log p log q log r
+and largest finite prime r. It gives max(u,v,w) < U, where
+
+    U = 64^14 exp(L) (1+3 log L) L^3 (2L).
+
+For the 2-adic step apply Bennett–Bugeaud–Mignotte, Theorem 6, to the
+multiplicatively independent bases p^2,q^2 and exponents u,v. The least
+g in that theorem is 1. Both odd squares are 1 modulo 8, so E=3 is allowed.
+Take both log A_i=2L. They dominate the heights and 3 log 2, and b'<=2U.
+The coefficient 36.1/(27(log 2)^4) is less than 7. Its maximum-of-logs
+factor is below 3L: log U+3 <= 64+L+5 log L < 3L for L>=46, while
+18 log 2<13<3L. Thus
+
+    v_2(p^(2u)-q^(2v)) < 252 L^4.
+
+On the other hand d is odd. The exact pair difference gives
+2^(k-2) | d(q^v-p^u); q-p supplies another factor 2, so in fact
+2^(k-1) | q^v-p^u. Squaring both powers preserves this lower bound.
+Hence k-1 < 4032(log k)^4, impossible for k>10^10. Indeed it already
+fails at 10^10 since log(10^10)<24, and (x-1)/(log x)^4 increases
+for x>=10^10. This proves the multiplicity bound. Since more than M+2
+small prime indices are available and at most two give b_p=1, more than
+five billion different nontrivial b_p occur.
+
+Factors outside N and its totient
+
+Consider the family F of p>=5 in S with p<=k^2 and every factor of g_p
+dividing NA. At most two members have b_p=1. Each remaining member p
+can be assigned an odd prime ell dividing b_p and p-1. Such ell divides
+no other predecessor in S, as proved above. These assignments are distinct.
+
+For assigned ell>20000000, the reciprocal mass of their p is less than
+489601/479160 by the uniform large-prime estimate in sections 2 and 3 of
+ShiftedMatching.txt. Its hypotheses only require distinct assigned ell
+and p=k' ell+1 prime with positive even k'. The sum here is a subfamily
+of the pairs bounded there.
+
+For the smaller ell, count also the two exceptional members as follows.
+Branch on the subset T=F intersect [5,29]. All primes in T contribute
+their actual weights. Skip masks violating normality. Any p in T having
+no odd predecessor prime private even within T must use an exception.
+Discard masks needing more than two. Bound each remaining exception by
+the reciprocal of one of the first distinct eligible primes above 29.
+Eligibility excludes 1 modulo every member of T. An odd ell dividing
+any predecessor in T cannot be assigned beyond T. For each other odd
+prime ell<=20000000 use the reciprocal of the first eligible prime >29
+that is 1 modulo ell, capping the search at 30000000 and using 1/30000000
+if there is no hit. This overcounts even when a prime is used twice.
+PrivatePredecessorCertificate.cpp rounds each term upward in units of
+2^-48. The maximum over all masks is 224449803580983/2^48 < 4/5.
+Thus the entire family F has mass below 4/5+489601/479160. All support
+primes above k^2 have mass below 1/k. Subtracting these bounds from
+11/6 leaves more than 1/100 for primes with a factor outside NA.
+
+Verification and sources
+
+DeletionCofactors.lean checks the coordinate identity, exact difference,
+power-of-two divisor of a shifted product and the three-term elimination.
+Its dependency is the public PrimePowerResidues.lean. These Lean lemmas
+use propext, Classical.choice and Quot.sound. The S-unit and 2-adic bounds
+are published theorems applied in the written argument. The finite sieve
+programs use exact integer arithmetic. The overall result is a written
+proof with finite computation.
+
+Erick Wong, Computations on Normal Families of Primes (1997), section 2.5.2.
+https://www.nlc-bnc.ca/obj/s4/f2/dsk2/ftp04/mq24272.pdf#page=23
+J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers (1962), (3.18).
+https://doi.org/10.1215/ijm/1255631807
+K. Gyory, Bounds for the solutions of S-unit equations and decomposable form equations II (2019), Theorem A, quoting Gyory–Yu (2006).
+https://arxiv.org/abs/1901.11289
+M. A. Bennett, Y. Bugeaud and M. Mignotte, Perfect powers with few binary digits, Theorem 6.
+https://irma.math.unistra.fr/~bugeaud/travaux/BBM-Cambridge.pdf
+Earlier large-sieve calculation for distinct assigned primes.
+https://github.com/IvanTrendafilov/open-math-agents/blob/6ab827030db6a2bd5d55cce9dbc7bc453bb3f83c/research/oeis-a000961/ShiftedMatching.txt

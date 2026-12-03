@@ -188,3 +188,16 @@ finite witness to every cutoff, every K>=2 and arbitrarily small positive
 real deficit. It constructs two admissible linear forms and uses Dickson's
 simultaneous-primality conjecture only to make their two values prime.
 The underlying congruence and local admissibility checks are unconditional.
+
+Prime factors of the deletion quotients
+
+Let g_p=(N/p-phi(N/p))/p for a hypothetical composite solution with k
+distinct prime factors, and remove all powers of p from g_p to obtain b_p.
+Among p<=k^2 each value of b_p occurs at most twice. There are more than
+five billion distinct nontrivial b_p. The support primes p>=5 whose g_p
+has a prime factor outside N*phi(N) have reciprocal sum greater than 1/100.
+The remaining case allows those additional prime factors. DeletionCofactors.txt
+contains the written proof from an explicit S-unit bound and a 2-adic
+logarithm estimate. DeletionCofactors.lean checks the arithmetic identities.
+DeletionCofactorSieve.py and PrivatePredecessorCertificate.cpp reproduce
+the two finite bounds.

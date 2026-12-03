@@ -334,8 +334,20 @@ product of the primes with t_p=1 is exactly the reduced denominator of
 (1-phi(N)/N)^2-sum 1/p^2, a rational number strictly between zero and one.
 More generally, if J_b is the product of the primes with t_p<b and
 k+1>=floor(b/2), a signed moment determinant gives
-log J_b >= (1/8-o(1)) b log b as b tends to infinity. With J_b bounded,
+log J_b >= (1/4-o(1)) b log b as b tends to infinity. With J_b bounded,
 the squarefree count through x is O(x^(2/(b+2)) times a power of log x).
 LiftMoments.txt contains the written proofs, LiftMoments.py the exact
 rational checks and LiftSpacing.lean three audited arithmetic lemmas.
 The case with ordinary passage only at many primes is still open.
+
+Finiteness up to rational squares
+
+For each supporting prime p put g_p=(N/p-phi(N/p))/p and let d_p be the
+part of g_p coprime to N phi(N). For every fixed B, only finitely many
+counterexample radicals can have at most B different d_p up to rational
+squares, even when the classes vary with N. For any prescribed set U of
+supporting primes the d_p on U have binary squareclass rank >= |U|-4
+apart from finitely many radicals containing U. SquareclassFiniteness.txt
+gives the proof from the quadratic large sieve and Faltings' theorem.
+SquareclassAnchors.lean checks the local identity and the twist formula.
+The finiteness argument gives no effective exception list.

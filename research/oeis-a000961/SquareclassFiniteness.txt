@@ -1,0 +1,167 @@
+Finiteness with boundedly many squareclasses outside the radical and its totient
+
+Let N be a squarefree composite radical passing the Ordowski–Resta test.
+Put S={p:p|N}, A=phi(N), C=N-A and
+    g_p=(N/p-phi(N/p))/p,     d_p=the largest divisor of g_p coprime to NA.
+All g_p are positive integers. A squareclass identifies two positive
+rationals when their quotient is a rational square.
+
+For every fixed integer B, only finitely many such N have at most B
+distinct squareclasses among the d_p. The B classes can vary with N,
+and all valuations at primes dividing NA have been discarded. Thus even
+if the actual exterior prime factors and their multiplicative ranks vary
+arbitrarily, boundedly many classes modulo squares suffice for finiteness.
+On these finitely many radicals the sum of m^(-s) over all positive
+exceptions, with arbitrary prime exponents, converges for every s>0.
+The proof gives no effective list and does not establish that it is empty.
+
+1. A uniform estimate for the reciprocal tail
+
+Wong's criterion gives gcd(N,A)=1, and all support primes are odd.
+A direct expansion at each p gives
+    p^2(p-1)g_p=Cp-N.
+At any other q in S this implies p(p-1)g_p=C modulo q, with both sides
+units. A prime l|g_p divides neither N/p nor phi(N/p), since these are
+coprime and l divides their difference. An odd prime l|A is called
+private at p if it divides p-1 and no other predecessor in S. Therefore
+a factor of g_p that belongs to A must be private at p (g_p is odd).
+
+First collect every p having some private odd predecessor prime, whether
+or not it divides g_p. Assign one such l to each p; the assignments are
+injective. Uniformly in S, the reciprocal sum of the assigned p>X tends
+to zero as X tends to infinity. Here are details giving uniformity.
+Write p=ml+1 with m even. In a dyadic range 2^j<l<=2^(j+1), the
+assignments with m>j^2 cost O(1/j^2) by injectivity, even counting all
+integers l. For 2<=m<=j^2 the two-prime upper-bound sieve gives at most
+O((m/phi(m))2^j/j^2) pairs per m, uniformly; see (1) in ShiftedMatching.txt.
+Their total reciprocal cost is
+    O(j^(-2) sum_(m<=j^2) 1/phi(m)) = O(log(2j)/j^2).
+Indeed m/phi(m)=sum_(d|m) mu(d)^2/phi(d), and sum_d 1/(d phi(d))
+converges. The large-j tails of both bounds are summable. Once l is
+bounded, the remaining assigned p>X cost at most one term 1/X per l.
+
+Consider now the unassigned p<=X, and let n count them. On such rows
+g_p=p^v d_p for some v>=0. Let u_p be the squarefree kernel of
+p^(1+v)(p-1), so u_p<=X^2. For every other q in S, Legendre symbols give
+    (u_p/q)=(C/q)(d_p/q).                                        (1)
+At least n/(2B) of the unassigned p have the same squareclass d_p and
+the same parity of u_p. Replacing u_p by its odd part h_p changes the
+sign in (1) by the same factor (2/q) for that subfamily if u_p is even.
+
+The multiplicity of each h_p in this subfamily is at most 1+sqrt(X).
+If p survives in h_p, it cannot occur in another h_r because no other
+support prime or predecessor is divisible by p. Otherwise
+p-1=2^e h_p a^2, with e=0 or 1 fixed by the parity of u_p. A fixed
+h_p consequently admits at most sqrt(X) positive integral a.
+
+If n>=8B, retain m of the indicated rows with n/(4B)<=m<=n/2
+(rounding is harmless), leaving at least n/2 unassigned primes q to use
+as moduli. Take all unordered products q_1 q_2 of two distinct such
+remaining primes. They are distinct odd squarefree integers <=X^2.
+For each modulus, summing (h_p/(q_1 q_2)) over the retained p has
+absolute value m by (1). No zero symbols arise. In Heath-Brown's
+quadratic large sieve take the odd squarefree summation indices h<=X^2
+with coefficient equal to the multiplicity of h. Their squared norm is
+at most (1+sqrt(X))m. Using level X^2 for both the moduli and the indices
+and absorbing fixed changes in epsilon gives
+    n^2 m^2 <<_epsilon X^(2+epsilon) sqrt(X) m,
+    n <<_(B,epsilon) X^(5/6+epsilon).
+The same bound covers n<8B. Dyadic summation with epsilon<1/6 gives
+a uniform vanishing reciprocal tail for the unassigned primes as well.
+Together these estimates give a function eta_B(X) tending to zero with
+    sum_(p in S, p>X) 1/p <= eta_B(X)
+for every radical under consideration.
+
+2. A finite list of fixed primes
+
+For the product n of an increasing prefix of S let
+    f(n)=phi(n)/n+sum_(p|n) 1/p,     f(1)=1.
+Appending p to a nonempty prefix increases f by (1-phi(n)/n)/p.
+The empty-to-singleton increment is zero. At a proper prefix the deficit
+from the integer K=f(N)>=2 is positive and at least 1/n. If all the
+remaining primes exceed X they contribute at most eta_B(X). Taking X
+large enough that eta_B(X)<1/n bounds the next prime in terms of n and B.
+Starting at 1, every fixed number of initial primes therefore has only
+finitely many possibilities, including prefixes that already terminate.
+
+Fix 5B+1 initial primes, unless the radical terminates sooner. The
+shorter radicals are already a finite list. Otherwise among the fixed
+primes some six, say p_1,...,p_6, share the same exterior squareclass.
+There are only finitely many choices of these six fixed integers.
+
+3. A genus-two curve
+
+For every fixed p_i the squareclass of g_i/d_i has a representative w_i
+among the squarefree divisors of p_i(p_i-1), by the factor observation
+in part 1. This is a finite list even though N and A can vary. Fix six
+such representatives and let E be the product of (p_i-1)w_i. Set z=N/C.
+Since p_i-z=p_i^2(p_i-1)g_i/C, multiplying the six identities shows
+that E times product_i(p_i-z) is a rational square: the six common
+exterior classes and the factor C^6 are squares. Hence z is the
+x-coordinate of a rational point on the fixed curve
+    y^2 = E product_(i=1,...,6) (p_i-x).
+Its smooth projective model has genus two because the six roots are
+distinct. Faltings' theorem gives finitely many rational points. Finally
+gcd(N,C)=1, so the positive reduced numerator of z determines N exactly.
+There are only finitely many choices of prefixes, six indices and twists.
+This proves the assertion, including when B bounds a number of classes
+without bounding which primes generate any of them.
+
+4. Unrestricted radicals containing prescribed primes
+
+There is a separate conclusion with no bound B. Fix a finite set U of
+primes. With only finitely many exceptions among the passing radicals
+containing U, every even squareclass relation among the d_p, p in U,
+is supported on the same set of at most four indices. The exceptional
+set of indices may depend on N. In particular the d_p on U span a
+space of dimension at least |U|-4 over the two-element field for all
+but finitely many such radicals.
+
+To prove this, fix the even relation space W in the binary vector space
+on U and the finitely many w_p as above. Write D=dim W, and r for the
+number of indices occurring in some member of W. For a basis of W,
+the preceding multiplication yields a simultaneous square root of
+    product_(p in I) (p-1) w_p (p-z)
+for each basis set I; the even cardinalities remove every power of C
+modulo squares. Over the rational function field in z, the corresponding
+multiquadratic cover is geometrically connected of degree 2^D: any
+nonempty combination of basis vectors has a simple zero at a marked p,
+so its defining product cannot be a square over the algebraic closure
+of the constants. Its branch points are exactly the r marked primes.
+Infinity is unramified because every degree is even. Each inertia group
+has order two in characteristic zero (locally every unit over the
+algebraic closure has a square root). Riemann–Hurwitz gives
+    2g-2=2^(D-1)(r-4)     when D>0.
+Whenever r>=5 this has genus at least two. The rational values in question
+give rational points on the smooth cover: z differs from every marked
+prime since g_p>0, and all specified square roots are rational. Faltings
+again leaves only finitely many N. With r<=4 the space of even relations
+has dimension at most three. Allowing odd relations increases the kernel
+dimension by at most one, proving the rank claim.
+
+There is also a finite, unconditional reciprocity check for the raw classes.
+If h supporting primes are 3 modulo 4, the classes of C(p-1)g_p over
+those h indices have binary rank at least floor(h/2). At q take the
+Legendre sign of the q-adic unit part, a homomorphism on rational
+squareclasses even when the argument has nonzero q-valuation. The binary
+matrix of these characters on the h rows has off-diagonal entries given
+by (p/q), since C(p-1)g_p=C^2/p modulo q. Quadratic reciprocity makes
+the matrix plus its transpose have diagonal zero and every other entry
+one. Its rank is h for even h and h-1 for odd h. Subadditivity of rank
+gives the claimed bound.
+
+Scope and sources
+
+SquareclassAnchors.lean checks the cancellation of the local row and the
+construction of the rational square for an arbitrary even set with the
+stated identities. The analytic tail estimates, genus computations and
+finiteness arguments are written proofs. They use the following results.
+
+D. R. Heath-Brown, A mean value estimate for real character sums (1995),
+Theorem 1 on odd squarefree indices and moduli.
+https://ora.ox.ac.uk/objects/uuid%3Ab188b365-d8d1-4267-8548-49f01e6cb6a7
+G. Faltings, Finiteness theorems for abelian varieties over number fields,
+Theorem 7 (the Mordell conjecture).
+https://pazuki.perso.math.cnrs.fr/index_fichiers/Faltings83b.pdf
+The earlier two-prime sieve, and Wong's criterion in the progress index.
+https://github.com/IvanTrendafilov/open-math-agents/blob/e5bb710fc4e6536912740efd4cdc9fec72c2fecb/research/oeis-a000961/ShiftedMatching.txt

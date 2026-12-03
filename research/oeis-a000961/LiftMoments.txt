@@ -12,6 +12,8 @@ radical with every t_p>=1. For a positive integer b put
 Every composite radical passing the test has J_2>1. In fact J_2 is exactly
 the reduced denominator of the rational number
     L_2 = c^2 - sum_p 1/p^2,            0 < L_2 < 1.
+The earlier checked theorem OrdowskiResta.DeletionGaps.exists_nonself_gap
+in PrimePowerResidues.lean already gives J_2>1 for the original power sum.
 For T=N/p the identity
     c-1/p = (p-1)(T-phi(T))/(pT)
 gives valuation t_p-1. If t_p>=1, then c+1/p has valuation -1 at the odd
@@ -139,3 +141,22 @@ Wong's criterion and the divisor-cover proof are linked in the progress
 index. For the prime estimates see J. B. Rosser and L. Schoenfeld,
 Approximate formulas for some functions of prime numbers (1962).
 https://doi.org/10.1215/ijm/1255631807
+
+5. Factoring out the integer Vandermonde
+
+The lower bound on log J_b in (3) improves to (1/4-o(1)) b log b.
+For m>=3 divide Delta_m by W^2 where W=product_(j=1,...,m-3) j!.
+At every prime l, an ordinary Vandermonde on m-2 l-integral rationals
+has valuation at least v_l(W). To see this, reduce the points modulo
+a power l^a and count pairs in each residue. The number of colliding
+pairs is minimized by filling the classes as evenly as possible, which
+is attained simultaneously for all a by the consecutive integers from
+0 through m-3. Summing over a proves the assertion, including repeated
+points. In each grouped Cauchy-Binet term in the proof of (1) there
+remain at least m-2 integral nodes, with their full squared Vandermonde
+intact. At outside primes all nodes are integral. Thus the denominator
+bound (1) applies even to Delta_m/W^2. As
+2 log W=m^2(log m-3/2+o(1)), the weighted lower bound becomes
+    m^2(2 log m+log log m-3+o(1)).
+Taking m=floor(b/2) gives the improvement. The unrestricted existence
+problem remains the first-order case.

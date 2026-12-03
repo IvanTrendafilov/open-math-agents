@@ -212,3 +212,15 @@ multiplicatively independent. As k tends to infinity the rank is at least
 remaining gap. DeletionRankCertificate.py verifies the explicit numerical
 bound. DeletionRank.lean checks the independence criterion. The argument
 still allows composite supports with sufficiently many independent cofactors.
+
+Outside prime factors for almost every small supporting prime
+
+For sufficiently large k, any three supporting primes p<=k^2 include
+one with an enormous part of g_p coprime to N*phi(N), even after all
+primes <=(log k)sqrt(log log k) are removed. For fixed epsilon>0,
+all but two such indices have the logarithm of that part at least
+k^(1-epsilon). An independent family of outside parts has indices of
+reciprocal sum >1.49. ExternalPrimeFactors.txt gives the proof, the
+quantifiers on the thresholds and the S-unit estimates. Its companion
+Lean file verifies the two divisibility lemmas. Earlier rank checkpoint
+acknowledged in desk note 1042027.

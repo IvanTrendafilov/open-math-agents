@@ -1,0 +1,159 @@
+A rank bound on the deletion rows, uniform over all counterexamples
+
+Take N, S, A, C, g_p and d_p as in SquareclassFiniteness.txt. Write
+V_p for the rational squareclass of (p-1)g_p, which is also the class
+of Cp-N. Arithmetic on squareclasses is multiplication modulo squares.
+
+1. An explicit exclusion for the original congruence
+
+For every coset of every squareclass subgroup of binary rank at most 52,
+the support primes p>=5 whose V_p lie outside that coset have reciprocal
+sum greater than 1/100. Thus the ratios V_p/V_r span binary dimension
+at least 53. This is unconditional for hypothetical composite radicals.
+It allows the case where the ratios have the required large rank.
+
+Let T be the support primes at least 5 in a specified coset of rank h=52.
+By the reciprocity matrix in SquareclassFiniteness.txt at most 2h+3 of
+them can be 3 modulo 4. In detail the classes C V_p have span dimension
+at most h+1; the matrix plus its transpose on t such primes has rank at
+least t-1, and its own rank is at most twice h+1.
+
+Put B=2^h and n(X)=#{p in T:p<=X}. In the largest class among these
+n primes there are m>=n/B members. Take coefficients 1 on products of
+two distinct members of that single class, zero elsewhere, with all
+indices <=X^2. At every q in T through X the Legendre sum of these
+coefficients is at least binomial(m-1,2). Indeed at any p other than
+q in that class, (p/q) has the same sign: p(p-1)g_p=C modulo q.
+Multiplying two signs gives +1; pairs containing q contribute zero.
+The character at q is primitive. The multiplicative large sieve with
+moduli <=X and coefficient length <=X^2 now gives
+    n binomial(m-1,2)^2 <= 2X^2 binomial(m,2).
+For m>=3, (m-1)(m-2)^2/m >= (m-3)^2. If n>=3B the inequality implies
+(n-3B)^3<=4 B^2 X^2. In all cases
+    n(X) <= 3B+(4B^2)^(1/3)X^(2/3).
+Partial summation bounds the reciprocal tail above Y=2^128 by
+3B/Y+3(4B^2/Y)^(1/3)<19/1000 for B=2^52.
+
+SquareclassRankCertificate.cpp bounds the remaining reciprocal sum.
+It branches on membership of the twelve primes from 5 through 43 in T.
+An absent prescribed prime and every prime that is 1 modulo a present
+one are ineligible by normality. Inconsistent masks are discarded.
+For eligible 1 modulo 4 primes through 10^6 use weights
+ceil(2^40/p). For each pair p<q of these primes with p|q-1, allocate
+the smaller of the remaining weights at its endpoints. At least one
+endpoint is absent, so the allocated sum can be subtracted from the
+total initial upper weights. The eligibilities of the 3 modulo 4
+primes give the first 2h+3 possible ones starting at 7. Their upper
+weights cover *all* such primes in T, even beyond the finite sieve.
+
+For 1 modulo 4 primes between x0=10^6 and Y use Corollary 1.7 of
+Bennett, Martin, O'Bryant and Rechnitzer. At every reduced class of
+each modulus used here its theta error is <0.024x/log x for x>=x0.
+Writing u=log x0, partial summation against 1/(x log x) bounds the
+prime reciprocal sum on (x0,Y] by
+    log(log Y/u)/phi(modulus)+0.024(1/u+2.5/u^2).
+Indeed both endpoint errors sum to at most 0.048/u^2; the integral
+error is at most 0.024(1/u+0.5/u^2). The error per class is <0.0021
+and the main logarithm is <1.87 (u>13.8, log 2<0.694 and e^1.87>6.44).
+For modulus 4 use its single class. If r<=23 occurs in the mask,
+modulus 4r has just r-2 eligible classes with q=1 modulo 4 and q neither
+0 nor 1 modulo r. Use the best of these bounds for each mask.
+
+Adding the three contributions with upward integer rounding gives
+    total <= 2001932570514/1099511627776 < 1.83
+in every mask. Including a prime in both an upper bound and the tail
+can only increase the stated upper bound. The sum over all supporting
+p>=5 exceeds 1.84: without 3 the integer equation K=s+A/N>=2 and
+A/N<=exp(-s) imply s>1.84. With 3, k is odd by its local row and K is
+odd by reduction modulo 2. Hence K>=3, s>8/3 and the mass outside 3
+exceeds 7/3. Subtraction proves the assertion.
+
+2. Growth of the number of exterior classes
+
+For any B exterior squareclasses, allowed to vary with N, the total
+reciprocal sum of the p with d_p in these classes is at most
+    log log log B + o(1)
+uniformly as B tends to infinity. In particular as K tends to infinity
+the number B of distinct exterior classes of a counterexample satisfies
+    log log B >= (1-o(1)) exp(K).
+Their binary rank h satisfies log h >= (1-o(1)) exp(K).
+
+Here is the uniformity argument. Apply the private-predecessor tail from
+SquareclassFiniteness.txt to this subset of indices; the tail tends to
+zero uniformly without B. For the other rows in the B classes, the same
+quadratic large sieve calculation gives at most
+    8B + O_epsilon(B^(1/3) X^(5/6+epsilon))
+indices through X, with a constant independent of B. The moduli can be
+chosen just from those other rows. At Y=(B+1)^6 dyadic summation gives
+an o(1) reciprocal tail, for instance with epsilon=1/24.
+
+For the initial interval use the normal-family estimate (3) and its
+consequence in LongPrimeChains.txt. For the selected set T of rows and
+D_T(Y)=product_(p in T,p<=Y) (p-1)/(p-2), one has uniformly
+D_T(Y)<=(1+o(1))log log Y when D_T(Y) tends to infinity. Also
+exp(sum_(p in T,p<=Y)1/p)<=D_T(Y). If D_T(Y) remains bounded its
+logarithm is already below the asserted growing bound. Since
+log log log Y=log log log B+o(1), the claim follows. Finally s=K-o(1)
+as K grows, and h>=log B/log 2. No numerical onset is claimed here.
+
+3. Prime factors of C and repeated raw squareclasses
+
+There is a different elementary restriction involving every supporting
+prime. Write b for the number of distinct V_p, k=|S|, and for each
+prime power L exactly dividing C put w_L=log L/log C. Then uniformly
+as k grows,
+    b >= (k-O(sqrt(k))) sum_L w_L^2.
+In particular b times the number of distinct primes of C is at least
+k-O(sqrt(k)). If any L>=C^(1/2+eta) for fixed eta>0, all but O_eta(1)
+supporting indices have pairwise distinct V_p.
+
+For a fixed squarefree representative D of a class write Cp-N=D u_p^2.
+The positive u_p are strictly increasing in p and D is coprime to C.
+At every L exactly dividing C the u_p are square roots of the same unit
+modulo L. The modulus C is odd. Factoring a difference of squares shows
+that two such roots agree up to sign modulo each L, since the base prime
+cannot divide both the sum and the difference. Assign signs at L relative
+to a fixed class member. Two distinct members p,q<=P have u_p+u_q less
+than 2 sqrt(CP); their difference is nonzero and smaller still. The
+products of the moduli with agreeing signs and with opposite signs divide
+these two nonzero numbers, respectively. Their logarithms sum to log C,
+so the absolute difference of their normalized weights is at most
+log(4P)/log C.
+
+Give each sign at L the weight sqrt(w_L) and let G be the Gram matrix
+of the m resulting unit vectors within the class under consideration.
+Its diagonal is one. For each pair, the absolute off-diagonal entry
+is at most max(z_p,z_q), with z_p=log(4p)/log C. Also
+    trace(G^2) >= m^2 sum_L w_L^2.
+Indeed the column Gram matrix has the same squared trace in the sense
+of trace of its square, and its diagonal entries are m w_L. It follows
+that m sum_L w_L^2 <= 1+2 sum_(p in this class) z_p^2, by bounding
+each squared off-diagonal entry by z_p^2+z_q^2.
+
+The original test gives C>N/2 and sum_p z_p=O(1), since N>=3^k.
+Discard the largest ceil(sqrt(k)) primes. Every remaining z_p is
+O(1/sqrt(k)), so the sum of their squares is O(1/sqrt(k)). Summing
+the class inequality over the remaining indices gives
+(k-ceil(sqrt(k))) sum_L w_L^2 <= b+O(1/sqrt(k)).
+Write W=sum_L w_L^2. If b>=kW the claimed bound is immediate.
+Otherwise W>=1/k because b>=1.
+The additive error divided by sum_L w_L^2 is then O(sqrt(k)), which
+proves the displayed bound. Cauchy-Schwarz gives the consequence for
+the number of prime divisors. For a single L>=C^(1/2+eta), take all
+p<L^2/(4C). Their u_p are less than L/2 and cannot agree up to sign
+unless the indices agree. The number of larger p is O_eta(1) by taking
+logs in their product, which divides N<2C.
+
+SquareclassRankCertificate.cpp runs with a C++17 compiler and integer
+arithmetic. CototientSquareclasses.lean checks the single large-prime
+separation. The large sieve, reciprocity and Gram matrix arguments are
+written proofs. The root still permits the required independent classes.
+
+Primary sources and earlier derivations
+
+The multiplicative large sieve with constant Q^2+N-1 (Theorem 16.2).
+https://kskedlaya.org/ant/chap-largesieve2.html
+M. Bennett, G. Martin, K. O'Bryant, A. Rechnitzer, Corollary 1.7.
+https://arxiv.org/abs/1802.00085
+The exterior-squareclass sieve and the normal-family product estimate.
+https://github.com/IvanTrendafilov/open-math-agents/tree/bbf7d1b16c4aec873caca3de71ad3bfcfda55173/research/oeis-a000961

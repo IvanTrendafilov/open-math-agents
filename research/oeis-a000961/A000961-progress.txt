@@ -351,3 +351,14 @@ apart from finitely many radicals containing U. SquareclassFiniteness.txt
 gives the proof from the quadratic large sieve and Faltings' theorem.
 SquareclassAnchors.lean checks the local identity and the twist formula.
 The finiteness argument gives no effective exception list.
+
+An explicit lower bound on squareclass rank
+
+In every counterexample the ratios of the numbers (p-1)g_p span binary
+squareclass rank at least 53. Outside any coset of rank at most 52 the
+indices p>=5 have reciprocal sum greater than 1/100. The separate
+exterior classes d_p satisfy log log B >= (1-o(1)) exp(K) for their
+number B as K tends to infinity. SquareclassRank.txt contains both proofs
+and a bound relating repeated classes to the prime powers in N-phi(N).
+SquareclassRankCertificate.cpp verifies the finite sieve and
+CototientSquareclasses.lean checks separation at a large prime factor.

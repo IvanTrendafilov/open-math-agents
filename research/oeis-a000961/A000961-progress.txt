@@ -378,3 +378,9 @@ For a coset of rank h, the count n of its indices through X times the
 count of all support primes through X is O_epsilon((h+1)^2 X^(1+epsilon)).
 This sharper asymptotic estimate uses squarefree products and the
 quadratic large sieve in section 4 of CharacterProducts.txt.
+
+The high-rank condition can coexist with the exact rational equation
+F=K, with all but one denominator prime. RationalSquareclassWitness.txt
+constructs points whose last denominator is nonintegral and whose free
+row classes are independent. RationalSquareclassWitness.py checks an
+explicit seven-coordinate rational example with exact fractions.

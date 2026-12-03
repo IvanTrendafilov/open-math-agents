@@ -1,0 +1,65 @@
+Why the rational equation alone allows independent squareclasses
+
+Put x_i=1/p_i, N=product_i(1/x_i), c=1-product_i(1-x_i), and
+F=sum_i x_i+1-c. The genuine converse asks for F=K with all p_i
+distinct positive primes. On the rational hypersurface F=K the k
+quantities V_i=N(c/x_i-1) can occupy k independent squareclasses.
+In fact this happens in every real open patch where all 0<x_i<1
+for any fixed k>=3 and integer K>=2. Thus the high-rank case from
+CharacterProducts.txt is possible when the coordinates are rational.
+
+Solve for x_k from the first k-1 coordinates. Its coefficient in F
+is H_k=1-product_(j!=k)(1-x_j), nonzero on the positive patch. For
+each i separately take a rational boundary point with x_i=1 and
+sum_(j!=i) x_j=K-1. Choose all the other coordinates nonzero and
+different from one, with H_i nonzero. These requirements remove only
+proper polynomial zero sets from a rational hyperplane: one can vary
+two of its coordinates with fixed sum, making their complementary
+product a nonconstant quadratic. At this point H_k is either 1 or
+nonzero by choice. For every j there is the identity
+    V_j = N (1-x_j) H_j / x_j.
+Hence V_i has a simple zero when x_i passes through 1, while all
+other V_j are units at this point.
+
+For an arithmetic specialization choose a different sufficiently large
+prime l_i for each point, avoiding its finitely many bad reductions.
+Prescribe the free variables modulo l_i^2. For i<k move x_i from 1
+by l_i, leaving the other initial values fixed, and solve for x_k.
+For i=k, move any one free variable by l_k: the formula
+x_k-1=(K-1-sum_(j<k)x_j)/H_k shows the required simple zero.
+At l_i the valuations of V_j are now 1 for j=i and zero otherwise.
+The Chinese remainder theorem realizes all these prescriptions together
+and still allows real approximation. Choose arbitrarily large common
+denominators coprime to the moduli and choose each numerator in its
+prescribed class nearest to the desired real value. The free coordinates
+approach the desired point, and the last one follows by continuity.
+The resulting valuation matrix is the identity, proving independence.
+RationalSquareclassWitness.py checks an explicit such point for K=2,
+k=7 with seven distinct coordinates in (0,1/3).
+
+A version with prime coordinates also explains the last denominator.
+Start with a fixed normal core of primes at least 5, with reciprocal sum
+s_0 and totient ratio a_0. Take 0<K-f(core)<(1-a_0)/3. The near-integer
+normal-core construction in BalancedPrimePairs.txt supplies these cores
+arbitrarily close from below. Append k>=3 free coordinates and set
+    F=s_0+sum_i x_i+a_0 product_i(1-x_i)=K,
+    c=1-a_0 product_i(1-x_i).
+The same boundary calculation works with the sum of the other free
+coordinates K-1-s_0 and H_i=1-a_0 product_(j!=i)(1-x_j). Use witnesses
+outside the core. At an additional good prime prescribe x_k=0, with
+all other free coordinates nonzero and H_k a unit. For such a rational
+boundary point take k-2 small positive rational coordinates, set x_k=0,
+and solve for x_(k-1). The latter tends to (K-f(core))/(1-a_0) as those
+k-2 coordinates tend to zero. All the first k-1 coordinates can thus
+be nonzero and less than 1/3, and H_k is positive.
+
+For the first k-1 coordinates take actual reciprocals of successive
+primes, using Dirichlet and CRT to meet their prescribed unit residues.
+At core and earlier supporting primes choose unit classes other than 1
+to preserve normality. The primes can all be taken arbitrarily large.
+The last coordinate defined by the exact equation converges to
+(K-f(core))/(1-a_0), which is strictly between zero and 1/3. At the
+additional prime it has positive valuation, so its reciprocal is
+not an integer. The witnesses still give full squareclass rank on the
+free rows. This constructs exact rational points missing just the
+integrality of one denominator; it is not an integer counterexample.

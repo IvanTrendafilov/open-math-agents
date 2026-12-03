@@ -280,3 +280,13 @@ weighting by exp(c0 times the number of distinct primes) for an absolute
 c0>0. The proof uses the Szemeredi–Trotter incidence theorem and a thin-strip
 bound for almost integral prefixes. ThinStrip.lean checks the determinant
 and integer-spacing algebra. The classification of composite supports is open.
+
+Two-step prime chains when 3 divides the radical
+
+If 3 divides a composite radical N satisfying the test, seven distinct primes
+q congruent to 1 modulo 3 can be matched to seven distinct primes p of N
+with q dividing p-1. Consequently 3^7 divides phi(phi(N)). Even after any
+six vertices of this bipartite graph are removed, the left endpoints of
+surviving edges have reciprocal sum greater than 1/100. PrattChains.txt
+contains the analytic proof, PrattChainCertificate.cpp verifies the finite
+bounds, and PrattChainTotient.lean checks the final totient divisibility.

@@ -224,3 +224,17 @@ reciprocal sum >1.49. ExternalPrimeFactors.txt gives the proof, the
 quantifiers on the thresholds and the S-unit estimates. Its companion
 Lean file verifies the two divisibility lemmas. Earlier rank checkpoint
 acknowledged in desk note 1042027.
+
+Explicit rank after removing every prime dividing the radical or its totient
+
+For every hypothetical composite squarefree solution N, set A=phi(N). Delete
+all prime powers supported on NA from g_p=(N/p-phi(N/p))/p to form d_p.
+For every multiplicative subgroup of positive rationals of rank at most six,
+the supporting primes p>=5 whose d_p lie outside the group have reciprocal
+sum greater than 1/100. At least seven outside parts are multiplicatively
+independent. ExternalRank.txt gives the proof and reproduction commands.
+The 97-dimensional integer lattice check at 252103 bits passed with 96
+bits of clearance. The mask sieve and rational summation give margins of
+more than 0.01602 for even k and 0.39177 for odd k. DeletionSubstitution.lean
+checks the two auxiliary arithmetic lemmas. Earlier asymptotic results
+were acknowledged by the problem desk in note 1045075.
